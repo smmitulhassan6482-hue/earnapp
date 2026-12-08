@@ -14,10 +14,6 @@
         s2.setAttribute('data-zone', '12445654');
         s2.setAttribute('data-sdk', 'show_12445654');
         document.head.appendChild(s2);
-
-        var s3 = document.createElement('script');
-        s3.src = ['https:', '', 'sad.adsgram.ai', 'js', 'sad.min.js'].join('/');
-        document.head.appendChild(s3);
     </script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
@@ -234,6 +230,7 @@
         const BOT_APP = ['https:', '', 't.me', 'MovieHouseStore24_bot', 'earn'].join('/');
         const TG_LINK = ['https:', '', 't.me', '+b6BEiHbwCwBlOGY1'].join('/');
         const YT_LINK = ['https:', '', 'youtube.com', '@techmitul?si=VfzRPbzqLZkt-e16'].join('/');
+        const MONETAG_DIRECT = ['https:', '', 'uplcm.com', '4', '12451117'].join('/');
         const ADSTERRA_1 = ['https:', '', 'asiafilm.org', '4', '861bdd6e408f4b32c5e498c8b9de9953'].join('/');
         const ADSTERRA_2 = ['https:', '', 'asiafilm.org', '4', 'd35763cf816fb0cd3c2c128f1c352be1'].join('/');
 
@@ -348,14 +345,12 @@
         }
 
         function runAd2() {
-    if (userData.c2 >= 20) return alert("আজকের জন্য Ad Slot 2-এর ২০টি কাজ শেষ!");
-    const monetagDirect = ['https:', '', 'uplcm.com', '4', '12451117'].join('/');
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) tg.openLink(monetagDirect);
-    else window.open(monetagDirect, '_blank');
-    setTimeout(() => addTaskReward('c2'), 5000);
-      }         
-    }
+            if (userData.c2 >= 20) return alert("আজকের জন্য Ad Slot 2-এর ২০টি কাজ শেষ!");
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) tg.openLink(MONETAG_DIRECT);
+            else window.open(MONETAG_DIRECT, '_blank');
+            setTimeout(() => addTaskReward('c2'), 5000);
+        }
 
         function runAd3() {
             if (userData.c3 >= 20) return alert("আজকের জন্য Ad Slot 3-এর ২০টি কাজ শেষ!");
