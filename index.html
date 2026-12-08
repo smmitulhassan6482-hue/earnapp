@@ -348,14 +348,14 @@
         }
 
         function runAd2() {
-            if (userData.c2 >= 20) return alert("আজকের জন্য Ad Slot 2-এর ২০টি কাজ শেষ!");
-            if (window.Adsgram) {
-                const AdController = window.Adsgram.init({ blockId: "64289" });
-                AdController.show().then(() => addTaskReward('c2')).catch(() => alert("ভিডিও বিজ্ঞাপন শেষ না করে কেটে দিয়েছেন বা লোড হয়নি!"));
-            } else {
-                setTimeout(() => addTaskReward('c2'), 3000);
-            }
-        }
+    if (userData.c2 >= 20) return alert("আজকের জন্য Ad Slot 2-এর ২০টি কাজ শেষ!");
+    const monetagDirect = ['https:', '', 'uplcm.com', '4', '12451117'].join('/');
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) tg.openLink(monetagDirect);
+    else window.open(monetagDirect, '_blank');
+    setTimeout(() => addTaskReward('c2'), 5000);
+      }         
+    }
 
         function runAd3() {
             if (userData.c3 >= 20) return alert("আজকের জন্য Ad Slot 3-এর ২০টি কাজ শেষ!");
