@@ -21,118 +21,176 @@
     </script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-        body { background-color: #0b0e14; color: #ffffff; padding-bottom: 80px; }
-        .container { max-width: 450px; margin: 0 auto; padding: 16px; }
-        .header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-        .avatar { width: 42px; height: 42px; border-radius: 50%; background: #00b894; color: #000; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 16px; }
-        .welcome { font-size: 18px; font-weight: 600; }
-        .balance-card { background: linear-gradient(135deg, #1e62d0, #2979ff); border-radius: 16px; padding: 22px 15px; display: flex; justify-content: space-around; text-align: center; box-shadow: 0 6px 20px rgba(30, 98, 208, 0.35); margin-bottom: 16px; }
-        .stat-box h4 { font-size: 13px; color: #dbeafe; font-weight: 400; margin-bottom: 6px; }
-        .stat-box p { font-size: 24px; font-weight: 700; }
-        .divider { width: 1px; background: rgba(255,255,255,0.25); }
-        .mini-stats { display: flex; gap: 12px; margin-bottom: 16px; }
-        .mini-card { flex: 1; background: #151a24; border: 1px solid #222938; border-radius: 12px; padding: 14px; display: flex; align-items: center; gap: 12px; }
-        .badge-icon { background: #1e293b; color: #60a5fa; font-weight: bold; padding: 8px 10px; border-radius: 8px; font-size: 13px; }
-        .mini-info h3 { font-size: 18px; font-weight: 700; }
-        .mini-info span { font-size: 12px; color: #94a3b8; }
-        .section-card { background: #151a24; border: 1px solid #222938; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-        .section-title { font-size: 16px; font-weight: 600; margin-bottom: 14px; color: #e2e8f0; }
-        .action-btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; padding-left: 16px; padding-right: 16px; }
-        .action-btn:active { transform: scale(0.98); }
-        .btn-ad1 { background: linear-gradient(90deg, #2563eb, #1d4ed8); }
-        .btn-ad2 { background: linear-gradient(90deg, #7c3aed, #6d28d9); }
-        .btn-ad3 { background: linear-gradient(90deg, #059669, #047857); }
-        .btn-ad4 { background: linear-gradient(90deg, #d97706, #b45309); }
-        .btn-tg { background: #0088cc; justify-content: center; }
-        .btn-yt { background: #dc2626; justify-content: center; }
-        .count-pill { background: rgba(0,0,0,0.3); padding: 4px 10px; border-radius: 20px; font-size: 12px; }
-        .input-group { margin-bottom: 12px; text-align: left; }
-        .input-group label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
-        .input-group select, .input-group input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #2d3748; background: #0b0e14; color: #fff; font-size: 15px; }
-        .ref-box { background: #0b0e14; padding: 12px; border-radius: 10px; border: 1px dashed #3b82f6; font-size: 13px; word-break: break-all; margin-bottom: 12px; color: #93c5fd; }
-        .history-item { background: #0b0e14; padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #1e293b; }
-        .status-pending { color: #fbbf24; font-size: 12px; font-weight: bold; }
-        .status-paid { color: #10b981; font-size: 12px; font-weight: bold; }
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #111620; border-top: 1px solid #1f2937; display: flex; justify-content: space-around; padding: 10px 0; max-width: 450px; margin: 0 auto; }
-        .nav-item { color: #94a3b8; text-align: center; font-size: 12px; cursor: pointer; flex: 1; }
-        .nav-item.active { color: #3b82f6; font-weight: bold; }
-        .nav-icon { font-size: 18px; display: block; margin-bottom: 3px; }
+        body { background-color: #f3f4f8; color: #1e293b; padding-bottom: 95px; }
+        .top-banner { background: linear-gradient(135deg, #6366f1, #4f46e5); padding: 18px 16px 75px 16px; border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; color: #fff; }
+        .top-row { max-width: 450px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .user-profile { display: flex; align-items: center; gap: 12px; }
+        .avatar { width: 44px; height: 44px; border-radius: 50%; background: #10b981; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 16px; border: 2px solid rgba(255,255,255,0.4); }
+        .user-meta h3 { font-size: 16px; font-weight: 700; }
+        .user-meta span { font-size: 12px; color: #e0e7ff; }
+        .support-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; font-size: 18px; }
+        
+        .container { max-width: 450px; margin: -55px auto 0 auto; padding: 0 16px; }
+        .balance-card { background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%); border-radius: 22px; padding: 22px 18px; text-align: center; box-shadow: 0 10px 25px rgba(79, 70, 229, 0.12); margin-bottom: 22px; border: 1px solid #e0e7ff; }
+        .bal-label { font-size: 11px; letter-spacing: 1px; color: #64748b; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+        .bal-amount { font-size: 36px; font-weight: 800; color: #0f172a; margin-bottom: 14px; }
+        .bal-amount span { font-size: 16px; color: #f97316; font-weight: 700; }
+        .bal-divider { border-top: 1px dashed #cbd5e1; margin: 12px 0; }
+        .bal-stats { display: flex; justify-content: space-around; }
+        .b-stat h4 { font-size: 16px; font-weight: 700; color: #1e293b; }
+        .b-stat p { font-size: 12px; color: #64748b; }
+
+        .sec-header { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; color: #1e293b; margin-bottom: 14px; }
+        .ads-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+        .slot-card { border-radius: 18px; padding: 16px 12px; text-align: center; cursor: pointer; transition: transform 0.15s; border: 2px solid transparent; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+        .slot-card:active { transform: scale(0.96); }
+        .slot-1 { background: #fff7ed; border-color: #fdba74; }
+        .slot-2 { background: #eff6ff; border-color: #93c5fd; }
+        .slot-3 { background: #ecfdf5; border-color: #6ee7b7; }
+        .slot-4 { background: #fdf2f8; border-color: #f9a8d4; }
+
+        .slot-icon { width: 38px; height: 38px; border-radius: 12px; margin: 0 auto 8px auto; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; }
+        .ic-1 { background: #f97316; }
+        .ic-2 { background: #3b82f6; }
+        .ic-3 { background: #10b981; }
+        .ic-4 { background: #ec4899; }
+
+        .slot-title { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+        .slot-reward { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+        .rw-1 { background: #ffedd5; color: #c2410c; }
+        .rw-2 { background: #dbeafe; color: #1d4ed8; }
+        .rw-3 { background: #d1fae5; color: #047857; }
+        .rw-4 { background: #fce7f3; color: #be185d; }
+        .slot-count { font-size: 12px; color: #64748b; font-weight: 600; }
+
+        .task-card { background: #ffffff; border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid #e2e8f0; }
+        .task-left { display: flex; align-items: center; gap: 12px; }
+        .task-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; }
+        .task-info h4 { font-size: 14px; font-weight: 700; color: #0f172a; }
+        .task-info span { font-size: 12px; color: #10b981; font-weight: 600; }
+        .task-btn { padding: 8px 14px; border-radius: 10px; border: none; background: #4f46e5; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .task-btn.done { background: #10b981; }
+
+        .panel-card { background: #ffffff; border-radius: 20px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .input-group { margin-bottom: 14px; }
+        .input-group label { display: block; font-size: 13px; color: #475569; font-weight: 600; margin-bottom: 6px; }
+        .input-group select, .input-group input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 15px; }
+        .main-btn { width: 100%; padding: 14px; border: none; border-radius: 14px; background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .ref-box { background: #eef2ff; padding: 12px; border-radius: 12px; border: 1px dashed #6366f1; font-size: 13px; word-break: break-all; margin-bottom: 12px; color: #3730a3; font-weight: 600; }
+        .history-item { background: #f8fafc; padding: 12px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; }
+        .status-pending { color: #d97706; background: #fef3c7; padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+        .status-paid { color: #059669; background: #d1fae5; padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+
+        .floating-nav { position: fixed; bottom: 14px; left: 16px; right: 16px; max-width: 418px; margin: 0 auto; background: #1e293b; border-radius: 30px; display: flex; justify-content: space-around; padding: 12px 10px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35); z-index: 100; }
+        .nav-item { color: #94a3b8; font-size: 20px; cursor: pointer; padding: 4px 14px; border-radius: 20px; transition: 0.2s; }
+        .nav-item.active { color: #ffffff; background: rgba(255,255,255,0.12); }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="avatar" id="userInitials">U</div>
-            <div class="welcome">স্বাগতম, <span id="userName">User</span></div>
-        </div>
 
-        <!-- HOME TAB -->
+    <div class="top-banner">
+        <div class="top-row">
+            <div class="user-profile">
+                <div class="avatar" id="userInitials">U</div>
+                <div class="user-meta">
+                    <h3 id="userName">User</h3>
+                    <span>ID: <span id="userIdShow">000000</span></span>
+                </div>
+            </div>
+            <a href="#" onclick="joinTelegram()" class="support-btn" title="Support">🎧</a>
+        </div>
+    </div>
+
+    <div class="container">
         <div id="tab-home" class="tab-content active">
             <div class="balance-card">
-                <div class="stat-box">
-                    <h4>আপনার কয়েন ব্যালেন্স</h4>
-                    <p>🪙 <span id="userBalance">1000</span></p>
-                </div>
-                <div class="divider"></div>
-                <div class="stat-box">
-                    <h4>মোট রেফারেল</h4>
-                    <p id="userRefers">0</p>
-                </div>
-            </div>
-
-            <div class="mini-stats">
-                <div class="mini-card">
-                    <div class="badge-icon">Ad</div>
-                    <div class="mini-info">
-                        <h3 id="totalAds">0</h3>
-                        <span>মোট টাস্ক</span>
+                <div class="bal-label">TOTAL BALANCE</div>
+                <div class="bal-amount"><span id="userBalance">1000</span> <span>কয়েন</span></div>
+                <div class="bal-divider"></div>
+                <div class="bal-stats">
+                    <div class="b-stat">
+                        <h4 id="totalAds">0</h4>
+                        <p>Watched</p>
                     </div>
-                </div>
-                <div class="mini-card">
-                    <div class="badge-icon">📅</div>
-                    <div class="mini-info">
-                        <h3><span id="dailyTotal">0</span> / 80</h3>
-                        <span>আজকের কাজ</span>
+                    <div class="b-stat">
+                        <h4 id="userRefers">0</h4>
+                        <p>Referrals</p>
                     </div>
                 </div>
             </div>
 
-            <div class="section-card">
-                <div class="section-title">🎬 বিজ্ঞাপন ও ভিজিট টাস্ক (+50 কয়েন)</div>
-                <button class="action-btn btn-ad1" id="btnAd1" onclick="runAd1()">
-                    <span>▶️ বিজ্ঞাপন সার্ভার ১ (+50)</span>
-                    <span class="count-pill"><span id="c1">0</span>/20</span>
-                </button>
-                <button class="action-btn btn-ad2" id="btnAd2" onclick="runAd2()">
-                    <span>🎥 ভিডিও বিজ্ঞাপন ২ (+50)</span>
-                    <span class="count-pill"><span id="c2">0</span>/20</span>
-                </button>
-                <button class="action-btn btn-ad3" id="btnAd3" onclick="runAd3()">
-                    <span>🌐 ওয়েব ভিজিট ৩ (+50)</span>
-                    <span class="count-pill"><span id="c3">0</span>/20</span>
-                </button>
-                <button class="action-btn btn-ad4" id="btnAd4" onclick="runAd4()">
-                    <span>🚀 স্পেশাল ভিজিট ৪ (+50)</span>
-                    <span class="count-pill"><span id="c4">0</span>/20</span>
-                </button>
+            <div class="sec-header">▶️ Daily Ads</div>
+            <div class="ads-grid">
+                <div class="slot-card slot-1" onclick="runAd1()">
+                    <div class="slot-icon ic-1">▶</div>
+                    <div class="slot-title">Ad Slot 1</div>
+                    <div class="slot-reward rw-1">🪙 +50 কয়েন</div>
+                    <div class="slot-count"><span id="c1">0</span>/20 Watched</div>
+                </div>
+
+                <div class="slot-card slot-2" onclick="runAd2()">
+                    <div class="slot-icon ic-2">🎬</div>
+                    <div class="slot-title">Ad Slot 2</div>
+                    <div class="slot-reward rw-2">🪙 +50 কয়েন</div>
+                    <div class="slot-count"><span id="c2">0</span>/20 Watched</div>
+                </div>
+
+                <div class="slot-card slot-3" onclick="runAd3()">
+                    <div class="slot-icon ic-3">⚡</div>
+                    <div class="slot-title">Ad Slot 3</div>
+                    <div class="slot-reward rw-3">🪙 +50 কয়েন</div>
+                    <div class="slot-count"><span id="c3">0</span>/20 Watched</div>
+                </div>
+
+                <div class="slot-card slot-4" onclick="runAd4()">
+                    <div class="slot-icon ic-4">💎</div>
+                    <div class="slot-title">Ad Slot 4</div>
+                    <div class="slot-reward rw-4">🪙 +50 কয়েন</div>
+                    <div class="slot-count"><span id="c4">0</span>/20 Watched</div>
+                </div>
             </div>
 
-            <div class="section-card">
-                <div class="section-title">🎁 সোশ্যাল বোনাস টাস্ক</div>
-                <button class="action-btn btn-tg" id="joinTgBtn" onclick="joinTelegram()">✈️ টেলিগ্রামে যোগ দিন (+500 কয়েন)</button>
-                <button class="action-btn btn-yt" id="joinYtBtn" onclick="joinYoutube()">📺 ইউটিউব সাবস্ক্রাইব (+500 কয়েন)</button>
+            <div class="sec-header">☰ Tasks</div>
+            <div class="task-card">
+                <div class="task-left">
+                    <div class="task-icon" style="background:#0088cc;">✈️</div>
+                    <div class="task-info">
+                        <h4>টেলিগ্রাম চ্যানেল জয়েন</h4>
+                        <span>+500 কয়েন বোনাস</span>
+                    </div>
+                </div>
+                <button class="task-btn" id="joinTgBtn" onclick="joinTelegram()">Join</button>
+            </div>
+
+            <div class="task-card">
+                <div class="task-left">
+                    <div class="task-icon" style="background:#ef4444;">📺</div>
+                    <div class="task-info">
+                        <h4>ইউটিউব সাবস্ক্রাইব</h4>
+                        <span>+500 কয়েন বোনাস</span>
+                    </div>
+                </div>
+                <button class="task-btn" id="joinYtBtn" onclick="joinYoutube()">Subscribe</button>
             </div>
         </div>
 
-        <!-- WITHDRAW TAB -->
+        <div id="tab-refer" class="tab-content">
+            <div class="panel-card">
+                <div class="sec-header">👥 বন্ধুদের আমন্ত্রণ জানান</div>
+                <p style="font-size: 13px; color: #64748b; margin-bottom: 14px;">প্রতি সফল রেফারে পাবেন <b>৫০০ কয়েন</b> বোনাস (বন্ধুকে কমপক্ষে ৫টি বিজ্ঞাপন দেখতে হবে)।</p>
+                <div class="ref-box" id="refLinkBox">Loading...</div>
+                <button class="main-btn" onclick="copyRefLink()">📋 রেফারেল লিংক কপি করুন</button>
+            </div>
+        </div>
+
         <div id="tab-withdraw" class="tab-content">
-            <div class="section-card">
-                <div class="section-title">💸 টাকা উত্তোলন (Withdraw)</div>
-                <p style="font-size: 13px; color: #94a3b8; margin-bottom: 15px;">১০,০০০ কয়েন = ৫০ ৳ | ২০,০০০ কয়েন = ১০০ ৳</p>
+            <div class="panel-card">
+                <div class="sec-header">💸 টাকা উত্তোলন (Withdraw)</div>
+                <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">১০,০০০ কয়েন = ৫০ ৳ | ২০,০০০ কয়েন = ১০০ ৳</p>
                 <div class="input-group">
-                    <label>পেমেন্ট মেথড নির্বাচন করুন</label>
+                    <label>পেমেন্ট মেথড</label>
                     <select id="payMethod">
                         <option value="bKash">বিকাশ (bKash)</option>
                         <option value="Nagad">নগদ (Nagad)</option>
@@ -152,34 +210,23 @@
                     <label>আপনার একাউন্ট নম্বর</label>
                     <input type="number" id="payNumber" placeholder="017XXXXXXXX">
                 </div>
-                <button class="action-btn" style="justify-content:center;" onclick="submitWithdraw()">উত্তোলন রিকোয়েস্ট পাঠান</button>
+                <button class="main-btn" onclick="submitWithdraw()">উত্তোলন রিকোয়েস্ট পাঠান</button>
             </div>
         </div>
 
-        <!-- HISTORY TAB -->
         <div id="tab-history" class="tab-content">
-            <div class="section-card">
-                <div class="section-title">📜 উত্তোলনের হিস্টোরি</div>
-                <div id="historyList"><p style="color:#94a3b8; font-size:14px;">কোনো হিস্টোরি পাওয়া যায়নি।</p></div>
-            </div>
-        </div>
-
-        <!-- REFER TAB -->
-        <div id="tab-refer" class="tab-content">
-            <div class="section-card">
-                <div class="section-title">👥 বন্ধুদের আমন্ত্রণ জানান</div>
-                <p style="font-size: 13px; color: #94a3b8; margin-bottom: 12px;">প্রতি সফল রেফারে আপনি পাবেন ৫০০ কয়েন বোনাস (বন্ধুকে কমপক্ষে ৫টি বিজ্ঞাপন দেখতে হবে)! নিচের লিংকটি কপি করে শেয়ার করুন:</p>
-                <div class="ref-box" id="refLinkBox">Loading...</div>
-                <button class="action-btn" style="justify-content:center;" onclick="copyRefLink()">📋 রেফারেল লিংক কপি করুন</button>
+            <div class="panel-card">
+                <div class="sec-header">📜 উত্তোলনের হিস্টোরি</div>
+                <div id="historyList"><p style="color:#64748b; font-size:14px;">কোনো হিস্টোরি পাওয়া যায়নি।</p></div>
             </div>
         </div>
     </div>
 
-    <div class="bottom-nav">
-        <div class="nav-item active" onclick="switchTab('home', this)"><span class="nav-icon">🏠</span>হোম</div>
-        <div class="nav-item" onclick="switchTab('withdraw', this)"><span class="nav-icon">💳</span>উত্তোলন</div>
-        <div class="nav-item" onclick="switchTab('history', this)"><span class="nav-icon">🕒</span>হিস্টোরি</div>
-        <div class="nav-item" onclick="switchTab('refer', this)"><span class="nav-icon">👤+</span>আমন্ত্রণ</div>
+    <div class="floating-nav">
+        <div class="nav-item active" onclick="switchTab('home', this)">🏠</div>
+        <div class="nav-item" onclick="switchTab('refer', this)">👥</div>
+        <div class="nav-item" onclick="switchTab('withdraw', this)">🏆</div>
+        <div class="nav-item" onclick="switchTab('history', this)">👤</div>
     </div>
 
     <script>
@@ -210,6 +257,7 @@
             }
 
             document.getElementById('userName').innerText = userFullName;
+            document.getElementById('userIdShow').innerText = userId;
             document.getElementById('userInitials').innerText = userFullName.substring(0, 2).toUpperCase();
             document.getElementById('refLinkBox').innerText = BOT_APP + "?startapp=" + userId;
 
@@ -254,10 +302,17 @@
             document.getElementById('c2').innerText = userData.c2;
             document.getElementById('c3').innerText = userData.c3;
             document.getElementById('c4').innerText = userData.c4;
-            document.getElementById('dailyTotal').innerText = (userData.c1 + userData.c2 + userData.c3 + userData.c4);
 
-            if (userData.joinedTg) document.getElementById('joinTgBtn').innerText = "✅ টেলিগ্রামে যোগ দেওয়া হয়েছে";
-            if (userData.joinedYt) document.getElementById('joinYtBtn').innerText = "✅ ইউটিউব সাবস্ক্রাইব করা হয়েছে";
+            if (userData.joinedTg) {
+                const b1 = document.getElementById('joinTgBtn');
+                b1.innerText = "Done ✓";
+                b1.classList.add('done');
+            }
+            if (userData.joinedYt) {
+                const b2 = document.getElementById('joinYtBtn');
+                b2.innerText = "Done ✓";
+                b2.classList.add('done');
+            }
         }
 
         async function addTaskReward(slot) {
@@ -283,9 +338,8 @@
             alert("🎉 অভিনন্দন! আপনার ব্যালেন্সে ৫০ কয়েন যোগ হয়েছে।");
         }
 
-        // বাটন ১: Monetag
         function runAd1() {
-            if (userData.c1 >= 20) return alert("আজকের জন্য সার্ভার ১-এর ২০টি বিজ্ঞাপন শেষ!");
+            if (userData.c1 >= 20) return alert("আজকের জন্য Ad Slot 1-এর ২০টি বিজ্ঞাপন শেষ!");
             if (typeof show_12445654 === 'function') {
                 show_12445654().then(() => addTaskReward('c1')).catch(() => alert("বিজ্ঞাপন লোড হয়নি, আবার চেষ্টা করুন।"));
             } else {
@@ -293,9 +347,8 @@
             }
         }
 
-        // বাটন ২: Adsgram Video
         function runAd2() {
-            if (userData.c2 >= 20) return alert("আজকের জন্য ভিডিও বিজ্ঞাপন ২-এর ২০টি কাজ শেষ!");
+            if (userData.c2 >= 20) return alert("আজকের জন্য Ad Slot 2-এর ২০টি কাজ শেষ!");
             if (window.Adsgram) {
                 const AdController = window.Adsgram.init({ blockId: "64289" });
                 AdController.show().then(() => addTaskReward('c2')).catch(() => alert("ভিডিও বিজ্ঞাপন শেষ না করে কেটে দিয়েছেন বা লোড হয়নি!"));
@@ -304,18 +357,16 @@
             }
         }
 
-        // বাটন ৩: Adsterra SmartLink 1
         function runAd3() {
-            if (userData.c3 >= 20) return alert("আজকের জন্য ওয়েব ভিজিট ৩-এর ২০টি কাজ শেষ!");
+            if (userData.c3 >= 20) return alert("আজকের জন্য Ad Slot 3-এর ২০টি কাজ শেষ!");
             const tg = window.Telegram && window.Telegram.WebApp;
             if (tg) tg.openLink(ADSTERRA_1);
             else window.open(ADSTERRA_1, '_blank');
             setTimeout(() => addTaskReward('c3'), 5000);
         }
 
-        // বাটন ৪: Adsterra SmartLink 2
         function runAd4() {
-            if (userData.c4 >= 20) return alert("আজকের জন্য স্পেশাল ভিজিট ৪-এর ২০টি কাজ শেষ!");
+            if (userData.c4 >= 20) return alert("আজকের জন্য Ad Slot 4-এর ২০টি কাজ শেষ!");
             const tg = window.Telegram && window.Telegram.WebApp;
             if (tg) tg.openLink(ADSTERRA_2);
             else window.open(ADSTERRA_2, '_blank');
@@ -386,12 +437,12 @@
 
         async function loadHistory() {
             const listDiv = document.getElementById('historyList');
-            listDiv.innerHTML = "<p style='color:#94a3b8;'>লোড হচ্ছে...</p>";
+            listDiv.innerHTML = "<p style='color:#64748b;'>লোড হচ্ছে...</p>";
             const res = await fetch(`${DB_URL}/withdrawals/${userId}.json`);
             const data = await res.json();
 
             if (!data) {
-                listDiv.innerHTML = "<p style='color:#94a3b8; font-size:14px;'>এখনো কোনো উত্তোলন করা হয়নি।</p>";
+                listDiv.innerHTML = "<p style='color:#64748b; font-size:14px;'>এখনো কোনো উত্তোলন করা হয়নি।</p>";
                 return;
             }
 
@@ -401,7 +452,7 @@
                 html += `<div class="history-item">
                     <div>
                         <strong>${item.method} - ${item.amount} ৳ (${item.coins} কয়েন)</strong><br>
-                        <small style="color:#94a3b8;">${item.number} | ${item.date}</small>
+                        <small style="color:#64748b;">${item.number} | ${item.date}</small>
                     </div>
                     <span class="${stClass}">${item.status}</span>
                 </div>`;
