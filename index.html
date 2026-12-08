@@ -343,29 +343,46 @@
                 setTimeout(() => addTaskReward('c1'), 3000);
             }
         }
+        function runVisitWithTimer(url, slotName) {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) tg.openLink(url);
+            else window.open(url, '_blank');
+
+            let sec = 10;
+            const timerBox = document.createElement('div');
+            timerBox.style = "position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,0.85);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;";
+            timerBox.innerHTML = `<div style="background:#fff;padding:24px;border-radius:20px;text-align:center;max-width:320px;width:100%;">
+                <h3 style="color:#1e293b;margin-bottom:8px;">⏳ ওয়েবসাইট ভিজিট চলছে</h3>
+                <p style="color:#64748b;font-size:13px;margin-bottom:14px;">পুরস্কার পেতে ওয়েবসাইটে অপেক্ষা করুন</p>
+                <div id="secCount" style="font-size:32px;font-weight:800;color:#4f46e5;">${sec}s</div>
+            </div>`;
+            document.body.appendChild(timerBox);
+
+            const iv = setInterval(() => {
+                sec--;
+                const el = document.getElementById('secCount');
+                if (el) el.innerText = sec + "s";
+                if (sec <= 0) {
+                    clearInterval(iv);
+                    timerBox.remove();
+                    addTaskReward(slotName);
+                }
+            }, 1000);
+        }
 
         function runAd2() {
             if (userData.c2 >= 20) return alert("আজকের জন্য Ad Slot 2-এর ২০টি কাজ শেষ!");
-            const tg = window.Telegram && window.Telegram.WebApp;
-            if (tg) tg.openLink(MONETAG_DIRECT);
-            else window.open(MONETAG_DIRECT, '_blank');
-            setTimeout(() => addTaskReward('c2'), 5000);
+            runVisitWithTimer(MONETAG_DIRECT, 'c2');
         }
 
         function runAd3() {
             if (userData.c3 >= 20) return alert("আজকের জন্য Ad Slot 3-এর ২০টি কাজ শেষ!");
-            const tg = window.Telegram && window.Telegram.WebApp;
-            if (tg) tg.openLink(ADSTERRA_1);
-            else window.open(ADSTERRA_1, '_blank');
-            setTimeout(() => addTaskReward('c3'), 5000);
+            runVisitWithTimer(ADSTERRA_1, 'c3');
         }
 
         function runAd4() {
             if (userData.c4 >= 20) return alert("আজকের জন্য Ad Slot 4-এর ২০টি কাজ শেষ!");
-            const tg = window.Telegram && window.Telegram.WebApp;
-            if (tg) tg.openLink(ADSTERRA_2);
-            else window.open(ADSTERRA_2, '_blank');
-            setTimeout(() => addTaskReward('c4'), 5000);
+            runVisitWithTimer(ADSTERRA_2, 'c4');
         }
 
         async function joinTelegram() {
