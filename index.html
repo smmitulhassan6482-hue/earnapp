@@ -14,6 +14,10 @@
         s2.setAttribute('data-zone', '12445654');
         s2.setAttribute('data-sdk', 'show_12445654');
         document.head.appendChild(s2);
+
+        var s3 = document.createElement('script');
+        s3.src = ['https:', '', 'sad.adsgram.ai', 'js', 'sad.min.js'].join('/');
+        document.head.appendChild(s3);
     </script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
@@ -24,7 +28,7 @@
         .welcome { font-size: 18px; font-weight: 600; }
         .balance-card { background: linear-gradient(135deg, #1e62d0, #2979ff); border-radius: 16px; padding: 22px 15px; display: flex; justify-content: space-around; text-align: center; box-shadow: 0 6px 20px rgba(30, 98, 208, 0.35); margin-bottom: 16px; }
         .stat-box h4 { font-size: 13px; color: #dbeafe; font-weight: 400; margin-bottom: 6px; }
-        .stat-box p { font-size: 26px; font-weight: 700; }
+        .stat-box p { font-size: 24px; font-weight: 700; }
         .divider { width: 1px; background: rgba(255,255,255,0.25); }
         .mini-stats { display: flex; gap: 12px; margin-bottom: 16px; }
         .mini-card { flex: 1; background: #151a24; border: 1px solid #222938; border-radius: 12px; padding: 14px; display: flex; align-items: center; gap: 12px; }
@@ -32,11 +36,16 @@
         .mini-info h3 { font-size: 18px; font-weight: 700; }
         .mini-info span { font-size: 12px; color: #94a3b8; }
         .section-card { background: #151a24; border: 1px solid #222938; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-        .section-title { font-size: 17px; font-weight: 600; margin-bottom: 14px; }
-        .action-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .section-title { font-size: 16px; font-weight: 600; margin-bottom: 14px; color: #e2e8f0; }
+        .action-btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; padding-left: 16px; padding-right: 16px; }
         .action-btn:active { transform: scale(0.98); }
-        .btn-tg { background: #0088cc; }
-        .btn-yt { background: #dc2626; }
+        .btn-ad1 { background: linear-gradient(90deg, #2563eb, #1d4ed8); }
+        .btn-ad2 { background: linear-gradient(90deg, #7c3aed, #6d28d9); }
+        .btn-ad3 { background: linear-gradient(90deg, #059669, #047857); }
+        .btn-ad4 { background: linear-gradient(90deg, #d97706, #b45309); }
+        .btn-tg { background: #0088cc; justify-content: center; }
+        .btn-yt { background: #dc2626; justify-content: center; }
+        .count-pill { background: rgba(0,0,0,0.3); padding: 4px 10px; border-radius: 20px; font-size: 12px; }
         .input-group { margin-bottom: 12px; text-align: left; }
         .input-group label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
         .input-group select, .input-group input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #2d3748; background: #0b0e14; color: #fff; font-size: 15px; }
@@ -63,8 +72,8 @@
         <div id="tab-home" class="tab-content active">
             <div class="balance-card">
                 <div class="stat-box">
-                    <h4>আপনার আয় ও ব্যালেন্স</h4>
-                    <p><span id="userBalance">10</span> ৳</p>
+                    <h4>আপনার কয়েন ব্যালেন্স</h4>
+                    <p>🪙 <span id="userBalance">1000</span></p>
                 </div>
                 <div class="divider"></div>
                 <div class="stat-box">
@@ -78,23 +87,42 @@
                     <div class="badge-icon">Ad</div>
                     <div class="mini-info">
                         <h3 id="totalAds">0</h3>
-                        <span>মোট বিজ্ঞাপন</span>
+                        <span>মোট টাস্ক</span>
                     </div>
                 </div>
                 <div class="mini-card">
                     <div class="badge-icon">📅</div>
                     <div class="mini-info">
-                        <h3><span id="dailyAds">0</span> / 15</h3>
+                        <h3><span id="dailyTotal">0</span> / 80</h3>
                         <span>আজকের কাজ</span>
                     </div>
                 </div>
             </div>
 
             <div class="section-card">
-                <div class="section-title">আজকের কাজ</div>
-                <button class="action-btn" id="watchAdBtn" onclick="watchAd()">▶️ বিজ্ঞাপন দেখুন (+2 ৳)</button>
-                <button class="action-btn btn-tg" id="joinTgBtn" onclick="joinTelegram()">✈️ টেলিগ্রাম চ্যানেলে যোগ দিন (+5 ৳)</button>
-                <button class="action-btn btn-yt" id="joinYtBtn" onclick="joinYoutube()">📺 ইউটিউব সাবস্ক্রাইব করুন (+5 ৳)</button>
+                <div class="section-title">🎬 বিজ্ঞাপন ও ভিজিট টাস্ক (+50 কয়েন)</div>
+                <button class="action-btn btn-ad1" id="btnAd1" onclick="runAd1()">
+                    <span>▶️ বিজ্ঞাপন সার্ভার ১ (+50)</span>
+                    <span class="count-pill"><span id="c1">0</span>/20</span>
+                </button>
+                <button class="action-btn btn-ad2" id="btnAd2" onclick="runAd2()">
+                    <span>🎥 ভিডিও বিজ্ঞাপন ২ (+50)</span>
+                    <span class="count-pill"><span id="c2">0</span>/20</span>
+                </button>
+                <button class="action-btn btn-ad3" id="btnAd3" onclick="runAd3()">
+                    <span>🌐 ওয়েব ভিজিট ৩ (+50)</span>
+                    <span class="count-pill"><span id="c3">0</span>/20</span>
+                </button>
+                <button class="action-btn btn-ad4" id="btnAd4" onclick="runAd4()">
+                    <span>🚀 স্পেশাল ভিজিট ৪ (+50)</span>
+                    <span class="count-pill"><span id="c4">0</span>/20</span>
+                </button>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title">🎁 সোশ্যাল বোনাস টাস্ক</div>
+                <button class="action-btn btn-tg" id="joinTgBtn" onclick="joinTelegram()">✈️ টেলিগ্রামে যোগ দিন (+500 কয়েন)</button>
+                <button class="action-btn btn-yt" id="joinYtBtn" onclick="joinYoutube()">📺 ইউটিউব সাবস্ক্রাইব (+500 কয়েন)</button>
             </div>
         </div>
 
@@ -102,7 +130,7 @@
         <div id="tab-withdraw" class="tab-content">
             <div class="section-card">
                 <div class="section-title">💸 টাকা উত্তোলন (Withdraw)</div>
-                <p style="font-size: 13px; color: #94a3b8; margin-bottom: 15px;">সর্বনিম্ন ১০০ ৳ হলে বিকাশ বা নগদে উত্তোলন করতে পারবেন।</p>
+                <p style="font-size: 13px; color: #94a3b8; margin-bottom: 15px;">১০,০০০ কয়েন = ৫০ ৳ | ২০,০০০ কয়েন = ১০০ ৳</p>
                 <div class="input-group">
                     <label>পেমেন্ট মেথড নির্বাচন করুন</label>
                     <select id="payMethod">
@@ -113,14 +141,18 @@
                     </select>
                 </div>
                 <div class="input-group">
+                    <label>প্যাকেজ নির্বাচন করুন</label>
+                    <select id="payPackage">
+                        <option value="10000|50">১০,০০০ কয়েন = ৫০ ৳</option>
+                        <option value="20000|100">২০,০০০ কয়েন = ১০০ ৳</option>
+                        <option value="50000|250">৫০,০০০ কয়েন = ২৫০ ৳</option>
+                    </select>
+                </div>
+                <div class="input-group">
                     <label>আপনার একাউন্ট নম্বর</label>
                     <input type="number" id="payNumber" placeholder="017XXXXXXXX">
                 </div>
-                <div class="input-group">
-                    <label>টাকার পরিমাণ (সর্বনিম্ন ১০০ ৳)</label>
-                    <input type="number" id="payAmount" placeholder="100">
-                </div>
-                <button class="action-btn" onclick="submitWithdraw()">উত্তোলন রিকোয়েস্ট পাঠান</button>
+                <button class="action-btn" style="justify-content:center;" onclick="submitWithdraw()">উত্তোলন রিকোয়েস্ট পাঠান</button>
             </div>
         </div>
 
@@ -136,9 +168,9 @@
         <div id="tab-refer" class="tab-content">
             <div class="section-card">
                 <div class="section-title">👥 বন্ধুদের আমন্ত্রণ জানান</div>
-                <p style="font-size: 13px; color: #94a3b8; margin-bottom: 12px;">প্রতি সফল রেফারে আপনি পাবেন ১০ ৳ বোনাস! নিচের লিংকটি কপি করে বন্ধুদের শেয়ার করুন:</p>
+                <p style="font-size: 13px; color: #94a3b8; margin-bottom: 12px;">প্রতি সফল রেফারে আপনি পাবেন ৫০০ কয়েন বোনাস (বন্ধুকে কমপক্ষে ৫টি বিজ্ঞাপন দেখতে হবে)! নিচের লিংকটি কপি করে শেয়ার করুন:</p>
                 <div class="ref-box" id="refLinkBox">Loading...</div>
-                <button class="action-btn" onclick="copyRefLink()">📋 রেফারেল লিংক কপি করুন</button>
+                <button class="action-btn" style="justify-content:center;" onclick="copyRefLink()">📋 রেফারেল লিংক কপি করুন</button>
             </div>
         </div>
     </div>
@@ -155,10 +187,12 @@
         const BOT_APP = ['https:', '', 't.me', 'MovieHouseStore24_bot', 'earn'].join('/');
         const TG_LINK = ['https:', '', 't.me', '+b6BEiHbwCwBlOGY1'].join('/');
         const YT_LINK = ['https:', '', 'youtube.com', '@techmitul?si=VfzRPbzqLZkt-e16'].join('/');
+        const ADSTERRA_1 = ['https:', '', 'asiafilm.org', '4', '861bdd6e408f4b32c5e498c8b9de9953'].join('/');
+        const ADSTERRA_2 = ['https:', '', 'asiafilm.org', '4', 'd35763cf816fb0cd3c2c128f1c352be1'].join('/');
 
         let userId = "guest_user";
         let userFullName = "Guest User";
-        let userData = { balance: 10, refers: 0, totalAds: 0, dailyAds: 0, joinedTg: false, joinedYt: false, lastDate: "" };
+        let userData = { coins: 1000, refers: 0, totalAds: 0, c1: 0, c2: 0, c3: 0, c4: 0, joinedTg: false, joinedYt: false, referredBy: null, refBonusPaid: false, lastDate: "" };
 
         const todayStr = new Date().toISOString().split('T')[0];
 
@@ -189,27 +223,17 @@
 
                 if (data) {
                     userData = data;
+                    if (userData.coins === undefined) userData.coins = 1000;
+                    if (userData.c1 === undefined) { userData.c1 = 0; userData.c2 = 0; userData.c3 = 0; userData.c4 = 0; }
                     if (userData.lastDate !== todayStr) {
-                        userData.dailyAds = 0;
+                        userData.c1 = 0; userData.c2 = 0; userData.c3 = 0; userData.c4 = 0;
                         userData.lastDate = todayStr;
                         await saveUserData();
                     }
                 } else {
-                    userData = { name: userFullName, balance: 10, refers: 0, totalAds: 0, dailyAds: 0, joinedTg: false, joinedYt: false, lastDate: todayStr };
+                    const validRef = (referrerId && referrerId !== userId) ? referrerId : null;
+                    userData = { name: userFullName, coins: 1000, refers: 0, totalAds: 0, c1: 0, c2: 0, c3: 0, c4: 0, joinedTg: false, joinedYt: false, referredBy: validRef, refBonusPaid: false, lastDate: todayStr };
                     await saveUserData();
-
-                    if (referrerId && referrerId !== userId) {
-                        const refRes = await fetch(`${DB_URL}/users/${referrerId}.json`);
-                        const refData = await refRes.json();
-                        if (refData) {
-                            refData.refers = (refData.refers || 0) + 1;
-                            refData.balance = (refData.balance || 0) + 10;
-                            await fetch(`${DB_URL}/users/${referrerId}.json`, {
-                                method: 'PUT',
-                                body: JSON.stringify(refData)
-                            });
-                        }
-                    }
                 }
                 updateUI();
             } catch (e) { console.error(e); }
@@ -223,47 +247,79 @@
         }
 
         function updateUI() {
-            document.getElementById('userBalance').innerText = userData.balance;
+            document.getElementById('userBalance').innerText = userData.coins;
             document.getElementById('userRefers').innerText = userData.refers;
             document.getElementById('totalAds').innerText = userData.totalAds;
-            document.getElementById('dailyAds').innerText = userData.dailyAds;
-            if (userData.joinedTg) {
-                document.getElementById('joinTgBtn').innerText = "✅ টেলিগ্রামে যোগ দেওয়া হয়েছে";
+            document.getElementById('c1').innerText = userData.c1;
+            document.getElementById('c2').innerText = userData.c2;
+            document.getElementById('c3').innerText = userData.c3;
+            document.getElementById('c4').innerText = userData.c4;
+            document.getElementById('dailyTotal').innerText = (userData.c1 + userData.c2 + userData.c3 + userData.c4);
+
+            if (userData.joinedTg) document.getElementById('joinTgBtn').innerText = "✅ টেলিগ্রামে যোগ দেওয়া হয়েছে";
+            if (userData.joinedYt) document.getElementById('joinYtBtn').innerText = "✅ ইউটিউব সাবস্ক্রাইব করা হয়েছে";
+        }
+
+        async function addTaskReward(slot) {
+            userData.coins += 50;
+            userData.totalAds += 1;
+            userData[slot] += 1;
+
+            if (userData.referredBy && !userData.refBonusPaid && userData.totalAds >= 5) {
+                userData.refBonusPaid = true;
+                const refRes = await fetch(`${DB_URL}/users/${userData.referredBy}.json`);
+                const refData = await refRes.json();
+                if (refData) {
+                    refData.refers = (refData.refers || 0) + 1;
+                    refData.coins = (refData.coins || 0) + 500;
+                    await fetch(`${DB_URL}/users/${userData.referredBy}.json`, {
+                        method: 'PUT',
+                        body: JSON.stringify(refData)
+                    });
+                }
             }
-            if (userData.joinedYt) {
-                document.getElementById('joinYtBtn').innerText = "✅ ইউটিউব সাবস্ক্রাইব করা হয়েছে";
+            await saveUserData();
+            updateUI();
+            alert("🎉 অভিনন্দন! আপনার ব্যালেন্সে ৫০ কয়েন যোগ হয়েছে।");
+        }
+
+        // বাটন ১: Monetag
+        function runAd1() {
+            if (userData.c1 >= 20) return alert("আজকের জন্য সার্ভার ১-এর ২০টি বিজ্ঞাপন শেষ!");
+            if (typeof show_12445654 === 'function') {
+                show_12445654().then(() => addTaskReward('c1')).catch(() => alert("বিজ্ঞাপন লোড হয়নি, আবার চেষ্টা করুন।"));
+            } else {
+                setTimeout(() => addTaskReward('c1'), 3000);
             }
         }
 
-        function watchAd() {
-            if (userData.dailyAds >= 15) {
-                alert("আজকের ১৫টি বিজ্ঞাপন দেখা শেষ হয়েছে! আগামীকাল আবার চেষ্টা করুন।");
-                return;
-            }
-            const btn = document.getElementById('watchAdBtn');
-            btn.disabled = true;
-            btn.innerText = "⏳ বিজ্ঞাপন লোড হচ্ছে...";
-
-            const rewardUser = async () => {
-                userData.balance += 2;
-                userData.totalAds += 1;
-                userData.dailyAds += 1;
-                await saveUserData();
-                updateUI();
-                btn.disabled = false;
-                btn.innerText = "▶️ বিজ্ঞাপন দেখুন (+2 ৳)";
-                alert("অভিনন্দন! আপনার ব্যালেন্সে ২ ৳ যোগ হয়েছে।");
-            };
-
-            if (typeof show_12445654 === 'function') {
-                show_12445654().then(rewardUser).catch(() => {
-                    btn.disabled = false;
-                    btn.innerText = "▶️ বিজ্ঞাপন দেখুন (+2 ৳)";
-                    alert("বিজ্ঞাপন লোড হতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
-                });
+        // বাটন ২: Adsgram Video
+        function runAd2() {
+            if (userData.c2 >= 20) return alert("আজকের জন্য ভিডিও বিজ্ঞাপন ২-এর ২০টি কাজ শেষ!");
+            if (window.Adsgram) {
+                const AdController = window.Adsgram.init({ blockId: "64289" });
+                AdController.show().then(() => addTaskReward('c2')).catch(() => alert("ভিডিও বিজ্ঞাপন শেষ না করে কেটে দিয়েছেন বা লোড হয়নি!"));
             } else {
-                setTimeout(rewardUser, 3000);
+                setTimeout(() => addTaskReward('c2'), 3000);
             }
+        }
+
+        // বাটন ৩: Adsterra SmartLink 1
+        function runAd3() {
+            if (userData.c3 >= 20) return alert("আজকের জন্য ওয়েব ভিজিট ৩-এর ২০টি কাজ শেষ!");
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) tg.openLink(ADSTERRA_1);
+            else window.open(ADSTERRA_1, '_blank');
+            setTimeout(() => addTaskReward('c3'), 5000);
+        }
+
+        // বাটন ৪: Adsterra SmartLink 2
+        function runAd4() {
+            if (userData.c4 >= 20) return alert("আজকের জন্য স্পেশাল ভিজিট ৪-এর ২০টি কাজ শেষ!");
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) tg.openLink(ADSTERRA_2);
+            else window.open(ADSTERRA_2, '_blank');
+            setTimeout(() => addTaskReward('c4'), 5000);
         }
 
         async function joinTelegram() {
@@ -273,10 +329,10 @@
 
             if (!userData.joinedTg) {
                 userData.joinedTg = true;
-                userData.balance += 5;
+                userData.coins += 500;
                 await saveUserData();
                 updateUI();
-                alert("🎉 টেলিগ্রাম চ্যানেলে যোগ দেওয়ার জন্য ৫ ৳ বোনাস যোগ হয়েছে!");
+                alert("🎉 টেলিগ্রাম চ্যানেলে যোগ দেওয়ার জন্য ৫০০ কয়েন বোনাস যোগ হয়েছে!");
             }
         }
 
@@ -287,32 +343,24 @@
 
             if (!userData.joinedYt) {
                 userData.joinedYt = true;
-                userData.balance += 5;
+                userData.coins += 500;
                 await saveUserData();
                 updateUI();
-                alert("🎉 ইউটিউব চ্যানেল সাবস্ক্রাইব করার জন্য ৫ ৳ বোনাস যোগ হয়েছে!");
+                alert("🎉 ইউটিউব চ্যানেল সাবস্ক্রাইব করার জন্য ৫০০ কয়েন বোনাস যোগ হয়েছে!");
             }
         }
 
         async function submitWithdraw() {
             const method = document.getElementById('payMethod').value;
+            const pkg = document.getElementById('payPackage').value.split('|');
+            const reqCoins = parseInt(pkg[0]);
+            const reqTaka = parseInt(pkg[1]);
             const number = document.getElementById('payNumber').value.trim();
-            const amount = parseInt(document.getElementById('payAmount').value);
 
-            if (!number || number.length < 11) {
-                alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন!");
-                return;
-            }
-            if (!amount || amount < 100) {
-                alert("সর্বনিম্ন উত্তোলনের পরিমাণ ১০০ ৳!");
-                return;
-            }
-            if (amount > userData.balance) {
-                alert("আপনার একাউন্টে পর্যাপ্ত ব্যালেন্স নেই!");
-                return;
-            }
+            if (!number || number.length < 11) return alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন!");
+            if (userData.coins < reqCoins) return alert(`এই প্যাকেজটির জন্য আপনার কমপক্ষে ${reqCoins} কয়েন প্রয়োজন!`);
 
-            userData.balance -= amount;
+            userData.coins -= reqCoins;
             await saveUserData();
             updateUI();
 
@@ -321,7 +369,8 @@
                 name: userFullName,
                 method: method,
                 number: number,
-                amount: amount,
+                coins: reqCoins,
+                amount: reqTaka,
                 status: "Pending",
                 date: new Date().toLocaleString()
             };
@@ -332,8 +381,7 @@
             });
 
             document.getElementById('payNumber').value = "";
-            document.getElementById('payAmount').value = "";
-            alert("✅ আপনার উত্তোলন রিকোয়েস্ট সফলভাবে জমা হয়েছে!");
+            alert(`✅ ${reqTaka} ৳ উত্তোলনের রিকোয়েস্ট সফলভাবে জমা হয়েছে!`);
         }
 
         async function loadHistory() {
@@ -352,7 +400,7 @@
                 const stClass = item.status === "Paid" ? "status-paid" : "status-pending";
                 html += `<div class="history-item">
                     <div>
-                        <strong>${item.method} - ${item.amount} ৳</strong><br>
+                        <strong>${item.method} - ${item.amount} ৳ (${item.coins} কয়েন)</strong><br>
                         <small style="color:#94a3b8;">${item.number} | ${item.date}</small>
                     </div>
                     <span class="${stClass}">${item.status}</span>
