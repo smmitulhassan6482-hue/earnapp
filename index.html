@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ইনকাম জগত - Earn & Withdraw</title>
+    <title>ইনকাম বাজার - Earn & Withdraw</title>
     <script>
         var s1 = document.createElement('script');
         s1.src = ['https:', '', 'telegram.org', 'js', 'telegram-web-app.js'].join('/');
@@ -33,9 +33,10 @@
         .mini-info span { font-size: 12px; color: #94a3b8; }
         .section-card { background: #151a24; border: 1px solid #222938; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
         .section-title { font-size: 17px; font-weight: 600; margin-bottom: 14px; }
-        .action-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .action-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; }
         .action-btn:active { transform: scale(0.98); }
-        .btn-secondary { background: #1d4ed8; }
+        .btn-tg { background: #0088cc; }
+        .btn-yt { background: #dc2626; }
         .input-group { margin-bottom: 12px; text-align: left; }
         .input-group label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
         .input-group select, .input-group input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #2d3748; background: #0b0e14; color: #fff; font-size: 15px; }
@@ -63,7 +64,7 @@
             <div class="balance-card">
                 <div class="stat-box">
                     <h4>আপনার আয় ও ব্যালেন্স</h4>
-                    <p><span id="userBalance">0</span> ৳</p>
+                    <p><span id="userBalance">10</span> ৳</p>
                 </div>
                 <div class="divider"></div>
                 <div class="stat-box">
@@ -92,7 +93,8 @@
             <div class="section-card">
                 <div class="section-title">আজকের কাজ</div>
                 <button class="action-btn" id="watchAdBtn" onclick="watchAd()">▶️ বিজ্ঞাপন দেখুন (+2 ৳)</button>
-                <button class="action-btn btn-secondary" onclick="joinChannel()">✈️ চ্যানেলে যোগ দিন</button>
+                <button class="action-btn btn-tg" id="joinTgBtn" onclick="joinTelegram()">✈️ টেলিগ্রাম চ্যানেলে যোগ দিন (+5 ৳)</button>
+                <button class="action-btn btn-yt" id="joinYtBtn" onclick="joinYoutube()">📺 ইউটিউব সাবস্ক্রাইব করুন (+5 ৳)</button>
             </div>
         </div>
 
@@ -151,11 +153,12 @@
     <script>
         const DB_URL = ['https:', '', 'earnapp-43927-default-rtdb.asia-southeast1.firebasedatabase.app'].join('/');
         const BOT_APP = ['https:', '', 't.me', 'MovieHouseStore24_bot', 'earn'].join('/');
-        const CHANNEL_LINK = ['https:', '', 't.me', 'moviebot26'].join('/');
+        const TG_LINK = ['https:', '', 't.me', '+b6BEiHbwCwBlOGY1'].join('/');
+        const YT_LINK = ['https:', '', 'youtube.com', '@techmitul?si=VfzRPbzqLZkt-e16'].join('/');
 
         let userId = "guest_user";
         let userFullName = "Guest User";
-        let userData = { balance: 0, refers: 0, totalAds: 0, dailyAds: 0, lastDate: "" };
+        let userData = { balance: 10, refers: 0, totalAds: 0, dailyAds: 0, joinedTg: false, joinedYt: false, lastDate: "" };
 
         const todayStr = new Date().toISOString().split('T')[0];
 
@@ -192,7 +195,7 @@
                         await saveUserData();
                     }
                 } else {
-                    userData = { name: userFullName, balance: 0, refers: 0, totalAds: 0, dailyAds: 0, lastDate: todayStr };
+                    userData = { name: userFullName, balance: 10, refers: 0, totalAds: 0, dailyAds: 0, joinedTg: false, joinedYt: false, lastDate: todayStr };
                     await saveUserData();
 
                     if (referrerId && referrerId !== userId) {
@@ -224,6 +227,12 @@
             document.getElementById('userRefers').innerText = userData.refers;
             document.getElementById('totalAds').innerText = userData.totalAds;
             document.getElementById('dailyAds').innerText = userData.dailyAds;
+            if (userData.joinedTg) {
+                document.getElementById('joinTgBtn').innerText = "✅ টেলিগ্রামে যোগ দেওয়া হয়েছে";
+            }
+            if (userData.joinedYt) {
+                document.getElementById('joinYtBtn').innerText = "✅ ইউটিউব সাবস্ক্রাইব করা হয়েছে";
+            }
         }
 
         function watchAd() {
@@ -257,10 +266,32 @@
             }
         }
 
-        function joinChannel() {
+        async function joinTelegram() {
             const tg = window.Telegram && window.Telegram.WebApp;
-            if (tg) tg.openTelegramLink(CHANNEL_LINK);
-            else window.open(CHANNEL_LINK, '_blank');
+            if (tg) tg.openTelegramLink(TG_LINK);
+            else window.open(TG_LINK, '_blank');
+
+            if (!userData.joinedTg) {
+                userData.joinedTg = true;
+                userData.balance += 5;
+                await saveUserData();
+                updateUI();
+                alert("🎉 টেলিগ্রাম চ্যানেলে যোগ দেওয়ার জন্য ৫ ৳ বোনাস যোগ হয়েছে!");
+            }
+        }
+
+        async function joinYoutube() {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) tg.openLink(YT_LINK);
+            else window.open(YT_LINK, '_blank');
+
+            if (!userData.joinedYt) {
+                userData.joinedYt = true;
+                userData.balance += 5;
+                await saveUserData();
+                updateUI();
+                alert("🎉 ইউটিউব চ্যানেল সাবস্ক্রাইব করার জন্য ৫ ৳ বোনাস যোগ হয়েছে!");
+            }
         }
 
         async function submitWithdraw() {
