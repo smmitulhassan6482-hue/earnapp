@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ইনকাম জগত - Earn & Withdraw</title>
+    <script>
+        var s1 = document.createElement('script');
+        s1.src = ['https:', '', 'telegram.org', 'js', 'telegram-web-app.js'].join('/');
+        document.head.appendChild(s1);
+
+        var s2 = document.createElement('script');
+        s2.src = ['https:', '', 'libtl.com', 'sdk.js'].join('/');
+        s2.setAttribute('data-zone', '12445654');
+        s2.setAttribute('data-sdk', 'show_12445654');
+        document.head.appendChild(s2);
+    </script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background-color: #0b0e14; color: #ffffff; padding-bottom: 80px; }
+        .container { max-width: 450px; margin: 0 auto; padding: 16px; }
+        .header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .avatar { width: 42px; height: 42px; border-radius: 50%; background: #00b894; color: #000; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        .welcome { font-size: 18px; font-weight: 600; }
+        .balance-card { background: linear-gradient(135deg, #1e62d0, #2979ff); border-radius: 16px; padding: 22px 15px; display: flex; justify-content: space-around; text-align: center; box-shadow: 0 6px 20px rgba(30, 98, 208, 0.35); margin-bottom: 16px; }
+        .stat-box h4 { font-size: 13px; color: #dbeafe; font-weight: 400; margin-bottom: 6px; }
+        .stat-box p { font-size: 26px; font-weight: 700; }
+        .divider { width: 1px; background: rgba(255,255,255,0.25); }
+        .mini-stats { display: flex; gap: 12px; margin-bottom: 16px; }
+        .mini-card { flex: 1; background: #151a24; border: 1px solid #222938; border-radius: 12px; padding: 14px; display: flex; align-items: center; gap: 12px; }
+        .badge-icon { background: #1e293b; color: #60a5fa; font-weight: bold; padding: 8px 10px; border-radius: 8px; font-size: 13px; }
+        .mini-info h3 { font-size: 18px; font-weight: 700; }
+        .mini-info span { font-size: 12px; color: #94a3b8; }
+        .section-card { background: #151a24; border: 1px solid #222938; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+        .section-title { font-size: 17px; font-weight: 600; margin-bottom: 14px; }
+        .action-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .action-btn:active { transform: scale(0.98); }
+        .btn-secondary { background: #1d4ed8; }
+        .input-group { margin-bottom: 12px; text-align: left; }
+        .input-group label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
+        .input-group select, .input-group input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #2d3748; background: #0b0e14; color: #fff; font-size: 15px; }
+        .ref-box { background: #0b0e14; padding: 12px; border-radius: 10px; border: 1px dashed #3b82f6; font-size: 13px; word-break: break-all; margin-bottom: 12px; color: #93c5fd; }
+        .history-item { background: #0b0e14; padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #1e293b; }
+        .status-pending { color: #fbbf24; font-size: 12px; font-weight: bold; }
+        .status-paid { color: #10b981; font-size: 12px; font-weight: bold; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #111620; border-top: 1px solid #1f2937; display: flex; justify-content: space-around; padding: 10px 0; max-width: 450px; margin: 0 auto; }
+        .nav-item { color: #94a3b8; text-align: center; font-size: 12px; cursor: pointer; flex: 1; }
+        .nav-item.active { color: #3b82f6; font-weight: bold; }
+        .nav-icon { font-size: 18px; display: block; margin-bottom: 3px; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="avatar" id="userInitials">U</div>
+            <div class="welcome">স্বাগতম, <span id="userName">User</span></div>
+        </div>
+
+        <!-- HOME TAB -->
+        <div id="tab-home" class="tab-content active">
+            <div class="balance-card">
+                <div class="stat-box">
+                    <h4>আপনার আয় ও ব্যালেন্স</h4>
+                    <p><span id="userBalance">0</span> ৳</p>
+                </div>
+                <div class="divider"></div>
+                <div class="stat-box">
+                    <h4>মোট রেফারেল</h4>
+                    <p id="userRefers">0</p>
+                </div>
+            </div>
+
+            <div class="mini-stats">
+                <div class="mini-card">
+                    <div class="badge-icon">Ad</div>
+                    <div class="mini-info">
+                        <h3 id="totalAds">0</h3>
+                        <span>মোট বিজ্ঞাপন</span>
+                    </div>
+                </div>
+                <div class="mini-card">
+                    <div class="badge-icon">📅</div>
+                    <div class="mini-info">
+                        <h3><span id="dailyAds">0</span> / 15</h3>
+                        <span>আজকের কাজ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title">আজকের কাজ</div>
+                <button class="action-btn" id="watchAdBtn" onclick="watchAd()">▶️ বিজ্ঞাপন দেখুন (+2 ৳)</button>
+                <button class="action-btn btn-secondary" onclick="joinChannel()">✈️ চ্যানেলে যোগ দিন</button>
+            </div>
+        </div>
+
+        <!-- WITHDRAW TAB -->
+        <div id="tab-withdraw" class="tab-content">
+            <div class="section-card">
+                <div class="section-title">💸 টাকা উত্তোলন (Withdraw)</div>
+                <p style="font-size: 13px; color: #94a3b8; margin-bottom: 15px;">সর্বনিম্ন ১০০ ৳ হলে বিকাশ বা নগদে উত্তোলন করতে পারবেন।</p>
+                <div class="input-group">
+                    <label>পেমেন্ট মেথড নির্বাচন করুন</label>
+                    <select id="payMethod">
+                        <option value="bKash">বিকাশ (bKash)</option>
+                        <option value="Nagad">নগদ (Nagad)</option>
+                        <option value="Rocket">রকেট (Rocket)</option>
+                        <option value="Recharge">মোবাইল রিচার্জ</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>আপনার একাউন্ট নম্বর</label>
+                    <input type="number" id="payNumber" placeholder="017XXXXXXXX">
+                </div>
+                <div class="input-group">
+                    <label>টাকার পরিমাণ (সর্বনিম্ন ১০০ ৳)</label>
+                    <input type="number" id="payAmount" placeholder="100">
+                </div>
+                <button class="action-btn" onclick="submitWithdraw()">উত্তোলন রিকোয়েস্ট পাঠান</button>
+            </div>
+        </div>
+
+        <!-- HISTORY TAB -->
+        <div id="tab-history" class="tab-content">
+            <div class="section-card">
+                <div class="section-title">📜 উত্তোলনের হিস্টোরি</div>
+                <div id="historyList"><p style="color:#94a3b8; font-size:14px;">কোনো হিস্টোরি পাওয়া যায়নি।</p></div>
+            </div>
+        </div>
+
+        <!-- REFER TAB -->
+        <div id="tab-refer" class="tab-content">
+            <div class="section-card">
+                <div class="section-title">👥 বন্ধুদের আমন্ত্রণ জানান</div>
+                <p style="font-size: 13px; color: #94a3b8; margin-bottom: 12px;">প্রতি সফল রেফারে আপনি পাবেন ১০ ৳ বোনাস! নিচের লিংকটি কপি করে বন্ধুদের শেয়ার করুন:</p>
+                <div class="ref-box" id="refLinkBox">Loading...</div>
+                <button class="action-btn" onclick="copyRefLink()">📋 রেফারেল লিংক কপি করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home', this)"><span class="nav-icon">🏠</span>হোম</div>
+        <div class="nav-item" onclick="switchTab('withdraw', this)"><span class="nav-icon">💳</span>উত্তোলন</div>
+        <div class="nav-item" onclick="switchTab('history', this)"><span class="nav-icon">🕒</span>হিস্টোরি</div>
+        <div class="nav-item" onclick="switchTab('refer', this)"><span class="nav-icon">👤+</span>আমন্ত্রণ</div>
+    </div>
+
+    <script>
+        const DB_URL = ['https:', '', 'earnapp-43927-default-rtdb.asia-southeast1.firebasedatabase.app'].join('/');
+        const BOT_APP = ['https:', '', 't.me', 'MovieHouseStore24_bot', 'earn'].join('/');
+        const CHANNEL_LINK = ['https:', '', 't.me', 'moviebot26'].join('/');
+
+        let userId = "guest_user";
+        let userFullName = "Guest User";
+        let userData = { balance: 0, refers: 0, totalAds: 0, dailyAds: 0, lastDate: "" };
+
+        const todayStr = new Date().toISOString().split('T')[0];
+
+        window.onload = async function() {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            let startParam = null;
+
+            if (tg) {
+                tg.expand();
+                if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                    userId = String(tg.initDataUnsafe.user.id);
+                    userFullName = tg.initDataUnsafe.user.first_name + (tg.initDataUnsafe.user.last_name ? " " + tg.initDataUnsafe.user.last_name : "");
+                }
+                startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+            }
+
+            document.getElementById('userName').innerText = userFullName;
+            document.getElementById('userInitials').innerText = userFullName.substring(0, 2).toUpperCase();
+            document.getElementById('refLinkBox').innerText = BOT_APP + "?startapp=" + userId;
+
+            await loadUserData(startParam);
+        };
+
+        async function loadUserData(referrerId) {
+            try {
+                const res = await fetch(`${DB_URL}/users/${userId}.json`);
+                const data = await res.json();
+
+                if (data) {
+                    userData = data;
+                    if (userData.lastDate !== todayStr) {
+                        userData.dailyAds = 0;
+                        userData.lastDate = todayStr;
+                        await saveUserData();
+                    }
+                } else {
+                    userData = { name: userFullName, balance: 0, refers: 0, totalAds: 0, dailyAds: 0, lastDate: todayStr };
+                    await saveUserData();
+
+                    if (referrerId && referrerId !== userId) {
+                        const refRes = await fetch(`${DB_URL}/users/${referrerId}.json`);
+                        const refData = await refRes.json();
+                        if (refData) {
+                            refData.refers = (refData.refers || 0) + 1;
+                            refData.balance = (refData.balance || 0) + 10;
+                            await fetch(`${DB_URL}/users/${referrerId}.json`, {
+                                method: 'PUT',
+                                body: JSON.stringify(refData)
+                            });
+                        }
+                    }
+                }
+                updateUI();
+            } catch (e) { console.error(e); }
+        }
+
+        async function saveUserData() {
+            await fetch(`${DB_URL}/users/${userId}.json`, {
+                method: 'PUT',
+                body: JSON.stringify(userData)
+            });
+        }
+
+        function updateUI() {
+            document.getElementById('userBalance').innerText = userData.balance;
+            document.getElementById('userRefers').innerText = userData.refers;
+            document.getElementById('totalAds').innerText = userData.totalAds;
+            document.getElementById('dailyAds').innerText = userData.dailyAds;
+        }
+
+        function watchAd() {
+            if (userData.dailyAds >= 15) {
+                alert("আজকের ১৫টি বিজ্ঞাপন দেখা শেষ হয়েছে! আগামীকাল আবার চেষ্টা করুন।");
+                return;
+            }
+            const btn = document.getElementById('watchAdBtn');
+            btn.disabled = true;
+            btn.innerText = "⏳ বিজ্ঞাপন লোড হচ্ছে...";
+
+            const rewardUser = async () => {
+                userData.balance += 2;
+                userData.totalAds += 1;
+                userData.dailyAds += 1;
+                await saveUserData();
+                updateUI();
+                btn.disabled = false;
+                btn.innerText = "▶️ বিজ্ঞাপন দেখুন (+2 ৳)";
+                alert("অভিনন্দন! আপনার ব্যালেন্সে ২ ৳ যোগ হয়েছে।");
+            };
+
+            if (typeof show_12445654 === 'function') {
+                show_12445654().then(rewardUser).catch(() => {
+                    btn.disabled = false;
+                    btn.innerText = "▶️ বিজ্ঞাপন দেখুন (+2 ৳)";
+                    alert("বিজ্ঞাপন লোড হতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+                });
+            } else {
+                setTimeout(rewardUser, 3000);
+            }
+        }
+
+        function joinChannel() {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) tg.openTelegramLink(CHANNEL_LINK);
+            else window.open(CHANNEL_LINK, '_blank');
+        }
+
+        async function submitWithdraw() {
+            const method = document.getElementById('payMethod').value;
+            const number = document.getElementById('payNumber').value.trim();
+            const amount = parseInt(document.getElementById('payAmount').value);
+
+            if (!number || number.length < 11) {
+                alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন!");
+                return;
+            }
+            if (!amount || amount < 100) {
+                alert("সর্বনিম্ন উত্তোলনের পরিমাণ ১০০ ৳!");
+                return;
+            }
+            if (amount > userData.balance) {
+                alert("আপনার একাউন্টে পর্যাপ্ত ব্যালেন্স নেই!");
+                return;
+            }
+
+            userData.balance -= amount;
+            await saveUserData();
+            updateUI();
+
+            const reqData = {
+                userId: userId,
+                name: userFullName,
+                method: method,
+                number: number,
+                amount: amount,
+                status: "Pending",
+                date: new Date().toLocaleString()
+            };
+
+            await fetch(`${DB_URL}/withdrawals/${userId}.json`, {
+                method: 'POST',
+                body: JSON.stringify(reqData)
+            });
+
+            document.getElementById('payNumber').value = "";
+            document.getElementById('payAmount').value = "";
+            alert("✅ আপনার উত্তোলন রিকোয়েস্ট সফলভাবে জমা হয়েছে!");
+        }
+
+        async function loadHistory() {
+            const listDiv = document.getElementById('historyList');
+            listDiv.innerHTML = "<p style='color:#94a3b8;'>লোড হচ্ছে...</p>";
+            const res = await fetch(`${DB_URL}/withdrawals/${userId}.json`);
+            const data = await res.json();
+
+            if (!data) {
+                listDiv.innerHTML = "<p style='color:#94a3b8; font-size:14px;'>এখনো কোনো উত্তোলন করা হয়নি।</p>";
+                return;
+            }
+
+            let html = "";
+            Object.values(data).reverse().forEach(item => {
+                const stClass = item.status === "Paid" ? "status-paid" : "status-pending";
+                html += `<div class="history-item">
+                    <div>
+                        <strong>${item.method} - ${item.amount} ৳</strong><br>
+                        <small style="color:#94a3b8;">${item.number} | ${item.date}</small>
+                    </div>
+                    <span class="${stClass}">${item.status}</span>
+                </div>`;
+            });
+            listDiv.innerHTML = html;
+        }
+
+        function copyRefLink() {
+            const text = document.getElementById('refLinkBox').innerText;
+            navigator.clipboard.writeText(text);
+            alert("✅ রেফারেল লিংক কপি হয়েছে!");
+        }
+
+        function switchTab(tabName, el) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            el.classList.add('active');
+            if (tabName === 'history') loadHistory();
+        }
+    </script>
+</body>
+</html>
