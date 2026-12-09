@@ -1,450 +1,423 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Candy Crush BD</title>
-<style>
-  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: manipulation; margin: 0; padding: 0; font-family: 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif; }
-  body { height: 100vh; width: 100vw; overflow: hidden; background: #4ea8de; display: flex; justify-content: center; }
-  .app { width: 100%; max-width: 430px; height: 100vh; position: relative; overflow: hidden; box-shadow: 0 0 25px rgba(0,0,0,0.4); }
-  .screen { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: space-between; }
-  .screen.active { display: flex; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ইনকাম বাজার - Earn & Withdraw</title>
+    <script>
+        var s1 = document.createElement('script');
+        s1.src = 'https://telegram.' + 'org/js/telegram-web-app.js';
+        document.head.appendChild(s1);
 
-  /* 1. HOME SCREEN */
-  #home-screen { background: linear-gradient(180deg, #4392f1 0%, #83c9f4 65%, #d8f3dc 100%); align-items: center; }
-  .cloud { position: absolute; background: #fff; border-radius: 50px; opacity: 0.92; }
-  .cloud::before { content: ''; position: absolute; background: #fff; border-radius: 50%; width: 45px; height: 45px; top: -20px; left: 16px; }
-  .rope { width: 5px; height: 48px; background: #fff8e7; box-shadow: 2px 0 4px rgba(0,0,0,0.2); }
-  .logo-card {
-    position: relative; background: linear-gradient(180deg, #fffdf9, #f8edeb);
-    border: 5px solid #d4a373; border-radius: 34px; padding: 12px 30px 16px;
-    box-shadow: 0 10px 22px rgba(0,0,0,0.28), inset 0 -4px 0 #e6ccb2; text-align: center;
-    animation: swing 3s ease-in-out infinite; transform-origin: top center;
-  }
-  @keyframes swing { 0%,100%{transform:rotate(-1.5deg)} 50%{transform:rotate(1.5deg)} }
-  .logo-title {
-    font-size: 40px; font-weight: 900; line-height: 0.92;
-    background: linear-gradient(180deg, #ffe169 0%, #f77f00 60%, #d62828 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 3px 0 #7f4f24);
-  }
-  .bd-ribbon {
-    position: absolute; right: -15px; top: 20px; background: #fff;
-    border: 3px solid #d4a373; border-radius: 8px; padding: 5px 7px;
-    font-size: 16px; font-weight: 900; color: #d90429; line-height: 1.15;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.25);
-  }
-  .hills { position: absolute; bottom: 0; width: 100%; height: 50%; pointer-events: none; }
-  .h1 { position: absolute; bottom: 18%; right: -15%; width: 85%; height: 55%; background: linear-gradient(180deg,#aacc00,#80b918); border-radius: 50% 50% 0 0; }
-  .h2 { position: absolute; bottom: -5%; left: -10%; width: 120%; height: 55%; background: linear-gradient(180deg,#80b918,#38b000); border-radius: 45% 55% 0 0; }
-  .dirt-road { position: absolute; bottom: 0; left: 26%; width: 44%; height: 52%; background: #dda15e; border-radius: 50% 50% 0 0; border-left: 5px solid #bc6c25; border-right: 5px solid #bc6c25; transform: skewX(-18deg); }
-  .pink-pill-btn {
-    padding: 13px 48px; font-size: 28px; font-weight: 900; font-style: italic; color: #fff;
-    text-shadow: 0 3px 0 #a4133c; background: linear-gradient(180deg, #ff758f, #ff0a54 55%, #c9184a);
-    border: 4px solid #fff; border-radius: 50px; box-shadow: 0 6px 0 #800f2f, 0 10px 18px rgba(0,0,0,0.3); cursor: pointer;
-  }
-  .blue-pill-btn {
-    padding: 11px 22px; font-size: 15px; font-weight: 800; font-style: italic; color: #fff;
-    background: linear-gradient(180deg, #4cc9f0, #0077b6); border: 3px solid #fff; border-radius: 30px; box-shadow: 0 4px 0 #03045e; cursor: pointer;
-  }
-
-  /* TOP & BOTTOM BARS */
-  .top-bar {
-    background: linear-gradient(180deg, #ffc2d1, #ff8fab); border-bottom: 3px solid #fff;
-    border-radius: 0 0 22px 22px; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; z-index: 20;
-  }
-  .top-pill { background: #fff0f3; border: 2px solid #fb6f92; border-radius: 20px; padding: 4px 11px; font-size: 13px; font-weight: 900; color: #800f2f; display: flex; align-items: center; gap: 5px; cursor: pointer; }
-  .bot-nav {
-    background: linear-gradient(180deg, #ff8fab, #fb6f92); border-top: 3px solid #fff;
-    padding: 6px 6px 10px; display: flex; justify-content: space-around; align-items: center; z-index: 20;
-  }
-  .nav-btn { display: flex; flex-direction: column; align-items: center; color: #fff; font-size: 11px; font-weight: 800; cursor: pointer; opacity: 0.85; }
-  .nav-btn.active { opacity: 1; transform: scale(1.08); }
-  .nav-box { font-size: 22px; background: rgba(255,255,255,0.28); padding: 4px 10px; border-radius: 12px; margin-bottom: 2px; }
-     /* 2. MAP SCREEN */
-  #map-screen { background: linear-gradient(180deg, #a2d2ff 0%, #bde0fe 55%, #cdb4db 100%); }
-  .map-area { flex: 1; position: relative; overflow-y: auto; display: flex; flex-direction: column-reverse; align-items: center; padding: 30px 0; gap: 30px; }
-  .striped-road { position: absolute; width: 16px; top: 0; bottom: 0; background: repeating-linear-gradient(180deg, #ff758f 0 14px, #fff 14px 28px); border-radius: 10px; }
-  .node {
-    width: 58px; height: 58px; border-radius: 50%; z-index: 5; border: 4px solid #fff;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 20px; font-weight: 900; color: #fff; box-shadow: 0 5px 0 rgba(0,0,0,0.25); cursor: pointer;
-  }
-  .node.gold { background: radial-gradient(circle, #ffd166, #f77f00); }
-  .node.pink { background: radial-gradient(circle, #ff758f, #d90429); transform: scale(1.15); }
-  .node.gray { background: #adb5bd; }
-
-  /* 3. SOCIAL & SHOP */
-  #social-screen { background: radial-gradient(circle at top, #4cc9f0, #0077b6); color: #fff; }
-  #shop-screen { background: linear-gradient(180deg, #ffccd5, #e0aaff); }
-  .shop-scroll { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-  .shop-card { background: #fff0f3; border: 3px solid #ff758f; border-radius: 18px; padding: 12px; display: flex; justify-content: space-between; align-items: center; }
-  .price-btn { background: linear-gradient(180deg, #70e000, #38b000); color: #fff; border: 2px solid #fff; border-radius: 18px; padding: 6px 15px; font-weight: 900; cursor: pointer; }
-
-  /* 4. GAMEPLAY */
-  #game-screen { background: linear-gradient(180deg, #b8e2e8, #83c5be 45%, #5aa9e6); }
-  .hud { background: linear-gradient(180deg, #ffd6e0, #ffacc5); border-bottom: 4px solid #e07a9a; border-radius: 0 0 26px 26px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; }
-  .board-wrap { background: rgba(29, 78, 137, 0.72); padding: 8px; border-radius: 16px; border: 4px solid rgba(255,255,255,0.45); align-self: center; }
-  #board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); gap: 3px; width: 90vw; height: 90vw; max-width: 375px; max-height: 375px; touch-action: none; }
-  .cell { background: rgba(15, 45, 85, 0.55); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-  .cell.selected { background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 12px #fff; }
-  .candy { width: 86%; height: 86%; position: relative; transition: transform 0.2s, opacity 0.2s; }
-  .candy::after { content: ''; position: absolute; top: 12%; left: 18%; width: 35%; height: 22%; background: rgba(255,255,255,0.65); border-radius: 50%; transform: rotate(-25deg); }
-  .c0 { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #90e0ef, #0096c7 55%, #023e8a); }
-  .c1 { width: 74%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe169, #f77f00 60%, #b54500); }
-  .c2 { border-radius: 26%; background: radial-gradient(circle at 35% 30%, #80ed99, #2b9348 60%, #004b23); }
-  .c3 { border-radius: 38%; background: radial-gradient(circle at 35% 30%, #f3c4fb, #b5179e 55%, #560bad); transform: rotate(15deg); }
-  .c4 { border-radius: 45% 45% 40% 40%; background: radial-gradient(circle at 35% 30%, #ff8fa3, #e63946 60%, #800f2f); }
-  .c5 { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffb703 60%, #fb8500); }
-  .pop { transform: scale(1.45) !important; opacity: 0 !important; }
-  .game-bot { width: 94%; align-self: center; background: linear-gradient(180deg, #ffe5ec, #ffc2d1); border: 4px solid #fff; border-radius: 35px; padding: 7px 10px; margin-bottom: 10px; display: flex; justify-content: space-around; }
-  .b-circle { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle, #bde0fe, #4ea8de); border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; }
-
-  /* 5. STRIPED CANDY POPUPS (LEVEL, LIVES, SETTINGS, WIN) */
-  .overlay { position: fixed; inset: 0; background: rgba(20, 25, 60, 0.72); display: none; align-items: center; justify-content: center; z-index: 400; padding: 18px; }
-  .candy-card {
-    width: 100%; max-width: 340px; border-radius: 28px; padding: 10px;
-    background: repeating-linear-gradient(45deg, #ff758f 0 12px, #ffccd5 12px 24px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.45); position: relative;
-  }
-  .candy-card-inner { background: #ffe5ec; border-radius: 20px; padding: 20px 16px; text-align: center; }
-  .x-btn { position: absolute; top: -10px; right: -8px; width: 38px; height: 38px; border-radius: 50%; background: #e63946; border: 3px solid #fff; color: #fff; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-  .booster-pick { width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle, #caf0f8, #90e0ef); border: 4px solid #48cae4; display: flex; align-items: center; justify-content: center; font-size: 30px; cursor: pointer; }
-  .booster-pick.picked { border-color: #38b000; box-shadow: 0 0 12px #38b000; }
-  .tab-head { display: flex; gap: 6px; margin-bottom: 12px; }
-  .tab-h { flex: 1; padding: 8px; border-radius: 14px 14px 0 0; font-weight: 900; color: #800f2f; background: #ffb3c1; cursor: pointer; }
-  .tab-h.active { background: #fff0f3; color: #d90429; }
-  .set-item { background: #fff0f3; border-radius: 14px; padding: 10px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #590d22; }
-  .sw { background: #38b000; color: #fff; padding: 4px 12px; border-radius: 14px; font-size: 13px; cursor: pointer; }
-  .sw.off { background: #ff4d6d; }
-</style>
+        var s2 = document.createElement('script');
+        s2.src = 'https://libtl.' + 'com/sdk.js';
+        s2.setAttribute('data-zone', '12445654');
+        s2.setAttribute('data-sdk', 'show_12445654');
+        document.head.appendChild(s2);
+    </script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background-color: #f3f4f8; color: #1e293b; padding-bottom: 95px; }
+        .top-banner { background: linear-gradient(135deg, #6366f1, #4f46e5); padding: 18px 16px 75px 16px; border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; color: #fff; }
+        .top-row { max-width: 450px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .user-profile { display: flex; align-items: center; gap: 12px; }
+        .avatar { width: 44px; height: 44px; border-radius: 50%; background: #10b981; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 16px; border: 2px solid rgba(255,255,255,0.4); }
+        .user-meta h3 { font-size: 16px; font-weight: 700; }
+        .user-meta span { font-size: 12px; color: #e0e7ff; }
+        .support-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; font-size: 18px; }
+        .container { max-width: 450px; margin: -55px auto 0 auto; padding: 0 16px; }
+        .balance-card { background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%); border-radius: 22px; padding: 22px 18px; text-align: center; box-shadow: 0 10px 25px rgba(79, 70, 229, 0.12); margin-bottom: 22px; border: 1px solid #e0e7ff; }
+        .bal-label { font-size: 11px; letter-spacing: 1px; color: #64748b; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+        .bal-amount { font-size: 36px; font-weight: 800; color: #0f172a; margin-bottom: 14px; }
+        .bal-amount span { font-size: 16px; color: #f97316; font-weight: 700; }
+        .bal-divider { border-top: 1px dashed #cbd5e1; margin: 12px 0; }
+        .bal-stats { display: flex; justify-content: space-around; }
+        .b-stat h4 { font-size: 16px; font-weight: 700; color: #1e293b; }
+        .b-stat p { font-size: 12px; color: #64748b; }
+        .sec-header { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; color: #1e293b; margin-bottom: 14px; }
+        .ads-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+        .slot-card { border-radius: 18px; padding: 16px 12px; text-align: center; cursor: pointer; transition: transform 0.15s; border: 2px solid transparent; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+        .slot-card:active { transform: scale(0.96); }
+        .slot-1 { background: #fff7ed; border-color: #fdba74; }
+        .slot-2 { background: #eff6ff; border-color: #93c5fd; }
+        .slot-3 { background: #ecfdf5; border-color: #6ee7b7; }
+        .slot-4 { background: #fdf2f8; border-color: #f9a8d4; }
+        .slot-icon { width: 38px; height: 38px; border-radius: 12px; margin: 0 auto 8px auto; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; }
+        .ic-1 { background: #f97316; }
+        .ic-2 { background: #3b82f6; }
+        .ic-3 { background: #10b981; }
+        .ic-4 { background: #ec4899; }
+        .slot-title { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+        .slot-reward { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+        .rw-1 { background: #ffedd5; color: #c2410c; }
+        .rw-2 { background: #dbeafe; color: #1d4ed8; }
+        .rw-3 { background: #d1fae5; color: #047857; }
+        .rw-4 { background: #fce7f3; color: #be185d; }
+        .slot-count { font-size: 12px; color: #64748b; font-weight: 600; }
+        .task-card { background: #ffffff; border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid #e2e8f0; }
+        .task-left { display: flex; align-items: center; gap: 12px; }
+        .task-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; }
+        .task-info h4 { font-size: 14px; font-weight: 700; color: #0f172a; }
+        .task-info span { font-size: 12px; color: #10b981; font-weight: 600; }
+        .task-btn { padding: 8px 14px; border-radius: 10px; border: none; background: #4f46e5; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .task-btn.done { background: #10b981; }
+        .panel-card { background: #ffffff; border-radius: 20px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .input-group { margin-bottom: 14px; }
+        .input-group label { display: block; font-size: 13px; color: #475569; font-weight: 600; margin-bottom: 6px; }
+        .input-group select, .input-group input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 15px; }
+        .main-btn { width: 100%; padding: 14px; border: none; border-radius: 14px; background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .ref-box { background: #eef2ff; padding: 12px; border-radius: 12px; border: 1px dashed #6366f1; font-size: 13px; word-break: break-all; margin-bottom: 12px; color: #3730a3; font-weight: 600; }
+        .history-item { background: #f8fafc; padding: 12px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; }
+        .status-pending { color: #d97706; background: #fef3c7; padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+        .status-paid { color: #059669; background: #d1fae5; padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+        .floating-nav { position: fixed; bottom: 14px; left: 16px; right: 16px; max-width: 418px; margin: 0 auto; background: #1e293b; border-radius: 30px; display: flex; justify-content: space-around; padding: 12px 10px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35); z-index: 100; }
+        .nav-item { color: #94a3b8; font-size: 20px; cursor: pointer; padding: 4px 14px; border-radius: 20px; transition: 0.2s; }
+        .nav-item.active { color: #ffffff; background: rgba(255,255,255,0.12); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
 </head>
 <body>
-<div class="app">
-  <!-- 1. START SCREEN -->
-  <div id="home-screen" class="screen active">
-    <div class="cloud" style="width:100px;height:32px;top:14%;right:-10px;"></div>
-    <div class="cloud" style="width:85px;height:28px;top:28%;left:-15px;"></div>
-    <div style="display:flex;flex-direction:column;align-items:center;z-index:5;">
-      <div class="rope"></div>
-      <div class="logo-card">
-        <div class="logo-title">Candy<br>Crush</div>
-        <div class="bd-ribbon">B<br>D</div>
-      </div>
-    </div>
-    <div class="hills">
-      <div style="position:absolute;right:8%;top:4%;font-size:70px;">🏰</div>
-      <div class="h1"></div><div class="h2"></div><div class="dirt-road"></div>
-      <div style="position:absolute;bottom:15%;left:2px;font-size:40px;line-height:0.85;">🍬🍭<br>🍫🍩🍓</div>
-      <div style="position:absolute;bottom:13%;right:2px;font-size:38px;line-height:0.85;text-align:right;">🍭🍬<br>🍩🍫🍇</div>
-    </div>
-    <div style="position:relative;z-index:10;width:100%;display:flex;flex-direction:column;align-items:center;padding-bottom:30px;gap:14px;">
-      <button class="pink-pill-btn" onclick="goScreen('map-screen')">Play</button>
-      <div style="display:flex;align-items:center;gap:12px;width:86%;justify-content:center;">
-        <div class="b-circle" style="background:#ff4d6d;color:#fff;" onclick="openPop('settings-pop')">⚙️</div>
-        <div class="blue-pill-btn" style="flex:1;text-align:center;" onclick="goScreen('map-screen')">Retrieve My Progress</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. LEVEL MAP -->
-  <div id="map-screen" class="screen">
-    <div class="top-bar">
-      <div class="top-pill" onclick="openPop('lives-pop')">❤️ 5 Full</div>
-      <div style="font-size:28px;background:#fff3b0;border:3px solid #fff;border-radius:12px;padding:2px 6px;">🐵</div>
-      <div class="top-pill" onclick="goScreen('shop-screen')">🧈 <span class="g-val">0</span></div>
-      <div class="top-pill" onclick="openPop('settings-pop')">⚙️</div>
-    </div>
-    <div class="map-area">
-      <div class="striped-road"></div>
-      <div style="position:absolute;left:10%;bottom:26%;font-size:54px;">🦍</div>
-      <div style="position:absolute;right:10%;top:20%;font-size:54px;">🤴</div>
-      <div class="node gold" onclick="askLevel(1)">1<span style="font-size:11px;">⭐⭐⭐</span></div>
-      <div class="node pink" onclick="askLevel(2)">2</div>
-      <div class="node gray" onclick="askLevel(3)">3</div>
-      <div class="node gray" onclick="askLevel(4)">4</div>
-      <div class="node gray" onclick="askLevel(5)">5</div>
-      <div class="node gray" onclick="askLevel(6)">6</div>
-    </div>
-    <div class="bot-nav">
-      <div class="nav-btn active" onclick="goScreen('map-screen')"><div class="nav-box">🗺️</div>Map</div>
-      <div class="nav-btn" onclick="askLevel(curLvl)"><div class="nav-box">📋</div>Events</div>
-      <div class="nav-btn" onclick="goScreen('social-screen')"><div class="nav-box">👥</div>Social</div>
-      <div class="nav-btn" onclick="goScreen('shop-screen')"><div class="nav-box">🏪</div>Shop</div>
-    </div>
-  </div>
-
-  <!-- 3. SOCIAL / TEAMS -->
-  <div id="social-screen" class="screen">
-    <div class="top-bar">
-      <div class="top-pill" onclick="openPop('lives-pop')">❤️ 5 Full</div>
-      <div style="font-size:28px;background:#fff3b0;border:3px solid #fff;border-radius:12px;padding:2px 6px;">🐵</div>
-      <div class="top-pill" onclick="goScreen('shop-screen')">🧈 <span class="g-val">0</span></div>
-      <div class="top-pill" onclick="openPop('settings-pop')">⚙️</div>
-    </div>
-    <div style="display:flex;justify-content:space-around;padding:10px;background:rgba(255,255,255,0.2);">
-      <span style="background:#fff;color:#0077b6;padding:6px 18px;border-radius:20px;font-weight:900;">Team</span>
-      <span style="padding:6px 14px;font-weight:800;">Invites</span>
-      <span style="padding:6px 14px;font-weight:800;">Friends</span>
-    </div>
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;">
-      <div style="font-size:40px;font-weight:900;color:#ffd166;text-shadow:0 4px 0 #023e8a;margin-bottom:16px;">Candy<br>Teams</div>
-      <h3 style="font-size:24px;margin-bottom:10px;">Not just yet...</h3>
-      <p style="font-size:15px;">Candy Teams unlock at level 20.<br>Keep progressing in the map!</p>
-    </div>
-    <div class="bot-nav">
-      <div class="nav-btn" onclick="goScreen('map-screen')"><div class="nav-box">🗺️</div>Map</div>
-      <div class="nav-btn" onclick="askLevel(curLvl)"><div class="nav-box">📋</div>Events</div>
-      <div class="nav-btn active" onclick="goScreen('social-screen')"><div class="nav-box">👥</div>Social</div>
-      <div class="nav-btn" onclick="goScreen('shop-screen')"><div class="nav-box">🏪</div>Shop</div>
-    </div>
-  </div>
-   <!-- 4. SHOP -->
-  <div id="shop-screen" class="screen">
-    <div class="top-bar">
-      <div class="top-pill" onclick="openPop('lives-pop')">❤️ 5 Full</div>
-      <div style="font-size:28px;background:#fff3b0;border:3px solid #fff;border-radius:12px;padding:2px 6px;">🐵</div>
-      <div class="top-pill">🧈 <span class="g-val">0</span></div>
-      <div class="top-pill" onclick="openPop('settings-pop')">⚙️</div>
-    </div>
-    <div class="shop-scroll">
-      <div class="shop-card"><div><h4 style="color:#d90429;">Basic Bundle</h4><small>🧈 50 + 🍭 x2</small></div><div class="price-btn" onclick="buyGold(50)">$9.99</div></div>
-      <div class="shop-card"><div><h4 style="color:#d90429;">Mega Bundle</h4><small>🧈 100 + ❤️ 1h</small></div><div class="price-btn" onclick="buyGold(100)">$19.99</div></div>
-      <div class="shop-card"><div><h4 style="color:#d90429;">Epic Bundle</h4><small>🧈 250 + 🍭 x4</small></div><div class="price-btn" onclick="buyGold(250)">$39.99</div></div>
-      <div class="shop-card"><div><h4 style="color:#d90429;">Legendary Bundle</h4><small>🧈 500 + ❤️ 12h</small></div><div class="price-btn" onclick="buyGold(500)">$79.99</div></div>
-      <div class="shop-card"><div><h4 style="color:#d90429;">Divine Bundle</h4><small>🧈 650 + ❤️ 18h</small></div><div class="price-btn" onclick="buyGold(650)">$99.99</div></div>
-    </div>
-    <div class="bot-nav">
-      <div class="nav-btn" onclick="goScreen('map-screen')"><div class="nav-box">🗺️</div>Map</div>
-      <div class="nav-btn" onclick="askLevel(curLvl)"><div class="nav-box">📋</div>Events</div>
-      <div class="nav-btn" onclick="goScreen('social-screen')"><div class="nav-box">👥</div>Social</div>
-      <div class="nav-btn active" onclick="goScreen('shop-screen')"><div class="nav-box">🏪</div>Shop</div>
-    </div>
-  </div>
-
-  <!-- 5. GAMEPLAY -->
-  <div id="game-screen" class="screen">
-    <div class="hud">
-      <div style="text-align:center;">
-        <div style="font-size:13px;font-weight:900;color:#d90429;">1 / ❤️ 5</div>
-        <div style="font-size:32px;font-weight:900;color:#fff;text-shadow:0 3px 0 #c9184a;" id="moves">28</div>
-      </div>
-      <div style="flex:1;margin:0 12px;display:flex;flex-direction:column;align-items:center;">
-        <div style="width:100%;height:12px;background:#9e2a4b;border-radius:10px;border:2px solid #fff;margin-bottom:8px;overflow:hidden;">
-          <div id="progress" style="height:100%;width:0%;background:linear-gradient(90deg,#ffbe0b,#fb5607);"></div>
+    <div class="top-banner">
+        <div class="top-row">
+            <div class="user-profile">
+                <div class="avatar" id="userInitials">U</div>
+                <div class="user-meta">
+                    <h3 id="userName">User</h3>
+                    <span>ID: <span id="userIdShow">000000</span></span>
+                </div>
+            </div>
+            <a href="#" onclick="joinTelegram()" class="support-btn">🎧</a>
         </div>
-        <div style="background:#fff8f0;border:3px solid #f4a261;border-radius:14px;padding:4px 18px;display:flex;align-items:center;gap:8px;">
-          <div style="width:22px;height:22px;border-radius:50%;background:#0096c7;"></div>
-          <div style="font-size:20px;font-weight:900;color:#0077b6;" id="target">25</div>
+    </div>
+    <div class="container">
+        <div id="tab-home" class="tab-content active">
+            <div class="balance-card">
+                <div class="bal-label">TOTAL BALANCE</div>
+                <div class="bal-amount"><span id="userBalance">1000</span> <span>কয়েন</span></div>
+                <div class="bal-divider"></div>
+                <div class="bal-stats">
+                    <div class="b-stat"><h4 id="totalAds">0</h4><p>Watched</p></div>
+                    <div class="b-stat"><h4 id="userRefers">0</h4><p>Referrals</p></div>
+                </div>
+            </div>
+            <div class="sec-header">▶️ Daily Ads</div>
+            <div class="ads-grid">
+                <div class="slot-card slot-1" onclick="runAd1()">
+                    <div class="slot-icon ic-1">▶</div>
+                    <div class="slot-title">Ad Slot 1</div>
+                    <div class="slot-reward rw-1">🪙 +50 কয়েন</div>
+                    <div class="slot-count"><span id="c1">0</span>/20 Watched</div>
+                </div>
+                <div class="slot-card slot-2" onclick="runAd2()">
+                    <div class="slot-icon ic-2">🎬</div>
+                    <div class="slot-title">Ad Slot 2</div>
+                    <div class="slot-reward rw-2">🪙 +50 কয়েন</div>
+                    <div class="slot-count"><span id="c2">0</span>/20 • 10s</div>
+                </div>
+                <div class="slot-card slot-3" onclick="runAd3()">
+                    <div class="slot-icon ic-3">⚡</div>
+                    <div class="slot-title">Ad Slot 3</div>
+                    <div class="slot-reward rw-3">🪙 +50 কয়েন</div>
+                    <div class="slot-count"><span id="c3">0</span>/20 • 10s</div>
+                </div>
+                <div class="slot-card slot-4" onclick="runAd4()">
+                    <div class="slot-icon ic-4">💎</div>
+                    <div class="slot-title">Ad Slot 4</div>
+                    <div class="slot-reward rw-4">🪙 +50 কয়েন</div>
+                    <div class="slot-count"><span id="c4">0</span>/20 • 10s</div>
+                </div>
+            </div>
+            <div class="sec-header">☰ Tasks</div>
+            <div class="task-card">
+                <div class="task-left">
+                    <div class="task-icon" style="background:#0088cc;">✈️</div>
+                    <div class="task-info"><h4>টেলিগ্রাম চ্যানেল জয়েন</h4><span>+500 কয়েন বোনাস</span></div>
+                </div>
+                <button class="task-btn" id="joinTgBtn" onclick="joinTelegram()">Join</button>
+            </div>
+            <div class="task-card">
+                <div class="task-left">
+                    <div class="task-icon" style="background:#ef4444;">📺</div>
+                    <div class="task-info"><h4>ইউটিউব সাবস্ক্রাইব</h4><span>+500 কয়েন বোনাস</span></div>
+                </div>
+                <button class="task-btn" id="joinYtBtn" onclick="joinYoutube()">Subscribe</button>
+            </div>
         </div>
-      </div>
-      <div style="width:52px;height:52px;border-radius:50%;background:#fff3b0;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:30px;">🐑</div>
+        <div id="tab-refer" class="tab-content">
+            <div class="panel-card">
+                <div class="sec-header">👥 বন্ধুদের আমন্ত্রণ জানান</div>
+                <p style="font-size: 13px; color: #64748b; margin-bottom: 14px;">প্রতি সফল রেফারে পাবেন <b>৫০০ কয়েন</b> বোনাস (বন্ধুকে কমপক্ষে ৫টি বিজ্ঞাপন দেখতে হবে)।</p>
+                <div class="ref-box" id="refLinkBox">Loading...</div>
+                <button class="main-btn" onclick="copyRefLink()">📋 রেফারেল লিংক কপি করুন</button>
+            </div>
+        </div>
+        <div id="tab-withdraw" class="tab-content">
+            <div class="panel-card">
+                <div class="sec-header">💸 টাকা উত্তোলন (Withdraw)</div>
+                <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">১০,০০০ কয়েন = ৫০ ৳ | ২০,০০০ কয়েন = ১০০ ৳</p>
+                <div class="input-group">
+                    <label>পেমেন্ট মেথড</label>
+                    <select id="payMethod">
+                        <option value="bKash">বিকাশ (bKash)</option>
+                        <option value="Nagad">নগদ (Nagad)</option>
+                        <option value="Rocket">রকেট (Rocket)</option>
+                        <option value="Recharge">মোবাইল রিচার্জ</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>প্যাকেজ নির্বাচন করুন</label>
+                    <select id="payPackage">
+                        <option value="10000|50">১০,০০০ কয়েন = ৫০ ৳</option>
+                        <option value="20000|100">২০,০০০ কয়েন = ১০০ ৳</option>
+                        <option value="50000|250">৫০,০০০ কয়েন = ২৫০ ৳</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>আপনার একাউন্ট নম্বর</label>
+                    <input type="number" id="payNumber" placeholder="017XXXXXXXX">
+                </div>
+                <button class="main-btn" onclick="submitWithdraw()">উত্তোলন রিকোয়েস্ট পাঠান</button>
+            </div>
+        </div>
+        <div id="tab-history" class="tab-content">
+            <div class="panel-card">
+                <div class="sec-header">📜 উত্তোলনের হিস্টোরি</div>
+                <div id="historyList"><p style="color:#64748b; font-size:14px;">কোনো হিস্টোরি পাওয়া যায়নি।</p></div>
+            </div>
+        </div>
     </div>
-    <div class="board-wrap"><div id="board"></div></div>
-    <div class="game-bot">
-      <div class="b-circle" style="background:#ff4d6d;" onclick="goScreen('map-screen')">🗺️</div>
-      <div class="b-circle" onclick="shuffleBoard()">🖐️</div>
-      <div class="b-circle">🛸</div>
-      <div class="b-circle">🍭</div>
-      <div class="b-circle">🦄</div>
+    <div class="floating-nav">
+        <div class="nav-item active" onclick="switchTab('home', this)">🏠</div>
+        <div class="nav-item" onclick="switchTab('refer', this)">👥</div>
+        <div class="nav-item" onclick="switchTab('withdraw', this)">🏆</div>
+        <div class="nav-item" onclick="switchTab('history', this)">👤</div>
     </div>
-  </div>
-</div>
+    <script>
+        const DB_URL = 'https://earnapp-43927-default-rtdb.asia-southeast1.' + 'firebasedatabase.app';
+        const BOT_APP = 'https://t.' + 'me/MovieHouseStore24_bot/earn';
+        const TG_LINK = 'https://t.' + 'me/+b6BEiHbwCwBlOGY1';
+        const YT_LINK = 'https://youtube.' + 'com/@techmitul?si=VfzRPbzqLZkt-e16';
+        const MONETAG_DIRECT = 'https://uplcm.' + 'com/4/12451117';
+        const ADSTERRA_1 = 'https://asiafilm.' + 'org/4/861bdd6e408f4b32c5e498c8b9de9953';
+        const ADSTERRA_2 = 'https://asiafilm.' + 'org/4/d35763cf816fb0cd3c2c128f1c352be1';
 
-<!-- POPUP 1: LEVEL & SELECT BOOSTERS -->
-<div class="overlay" id="level-pop">
-  <div class="candy-card">
-    <div class="x-btn" onclick="closePop('level-pop')">✕</div>
-    <div class="candy-card-inner">
-      <h2 style="color:#e63946;font-size:28px;margin-bottom:6px;" id="pop-lvl">Level 2</h2>
-      <div style="font-size:42px;margin-bottom:8px;">🍬</div>
-      <p style="color:#800f2f;font-weight:900;margin-bottom:12px;">Select boosters:</p>
-      <div style="display:flex;justify-content:center;gap:14px;margin-bottom:20px;">
-        <div class="booster-pick" onclick="this.classList.toggle('picked')">💣</div>
-        <div class="booster-pick" onclick="this.classList.toggle('picked')">🌀</div>
-        <div class="booster-pick" onclick="this.classList.toggle('picked')">✔️</div>
-      </div>
-      <button class="pink-pill-btn" style="font-size:24px;padding:10px 42px;" onclick="startLevel()">Play!</button>
-    </div>
-  </div>
-</div>
+        let userId = "guest_user";
+        let userFullName = "Guest User";
+        let userData = { coins: 1000, refers: 0, totalAds: 0, c1: 0, c2: 0, c3: 0, c4: 0, joinedTg: false, joinedYt: false, referredBy: null, refBonusPaid: false, lastDate: "" };
+        const todayStr = new Date().toISOString().split('T')[0];
 
-<!-- POPUP 2: LIVES -->
-<div class="overlay" id="lives-pop">
-  <div class="candy-card">
-    <div class="x-btn" onclick="closePop('lives-pop')">✕</div>
-    <div class="candy-card-inner">
-      <h2 style="color:#0077b6;font-size:26px;margin-bottom:8px;">Lives</h2>
-      <div style="font-size:48px;">❤️ 5</div>
-      <p style="font-weight:900;color:#590d22;margin:8px 0 14px;">Next life: Full</p>
-      <div style="background:#fff;border-radius:16px;padding:12px;margin-bottom:14px;">
-        <div style="font-size:28px;">♾️ ❤️ 6h</div>
-        <button class="price-btn" style="margin-top:8px;" onclick="closePop('lives-pop')">🧈 69</button>
-      </div>
-      <button class="pink-pill-btn" style="font-size:16px;padding:10px 26px;" onclick="closePop('lives-pop')">Ask friends</button>
-    </div>
-  </div>
-</div>
+        window.onload = async function() {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            let startParam = null;
+            if (tg) {
+                tg.expand();
+                if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                    userId = String(tg.initDataUnsafe.user.id);
+                    userFullName = tg.initDataUnsafe.user.first_name + (tg.initDataUnsafe.user.last_name ? " " + tg.initDataUnsafe.user.last_name : "");
+                }
+                startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+            }
+            document.getElementById('userName').innerText = userFullName;
+            document.getElementById('userIdShow').innerText = userId;
+            document.getElementById('userInitials').innerText = userFullName.substring(0, 2).toUpperCase();
+            document.getElementById('refLinkBox').innerText = BOT_APP + "?startapp=" + userId;
+            await loadUserData(startParam);
+        };
 
-<!-- POPUP 3: SETTINGS (GENERAL & ACCESSIBILITY) -->
-<div class="overlay" id="settings-pop">
-  <div class="candy-card" style="background:#ff8fab;">
-    <div class="x-btn" onclick="closePop('settings-pop')">✕</div>
-    <div class="candy-card-inner">
-      <h2 style="color:#0077b6;font-size:26px;margin-bottom:10px;">Settings</h2>
-      <div class="tab-head">
-        <div class="tab-h active" id="t-gen" onclick="setTab('gen')">General</div>
-        <div class="tab-h" id="t-acc" onclick="setTab('acc')">Accessibility</div>
-      </div>
-      <div id="set-gen">
-        <div class="set-item"><span>Music</span><span class="sw" onclick="tog(this)">ON ✓</span></div>
-        <div class="set-item"><span>Sound effects</span><span class="sw" onclick="tog(this)">ON ✓</span></div>
-        <div class="set-item"><span>Account & Help</span><span>▶️</span></div>
-      </div>
-      <div id="set-acc" style="display:none;">
-        <div class="set-item"><span>Vibration effect</span><span class="sw" onclick="tog(this)">ON ✓</span></div>
-        <div class="set-item"><span>Hints</span><span class="sw" onclick="tog(this)">ON ✓</span></div>
-        <div class="set-item"><span>Flashing effects</span><span class="sw" onclick="tog(this)">ON ✓</span></div>
-        <div class="set-item"><span>Grayscale board</span><span class="sw off" onclick="tog(this)">OFF ✕</span></div>
-      </div>
-    </div>
-  </div>
-</div>
+        async function loadUserData(referrerId) {
+            try {
+                const res = await fetch(DB_URL + '/users/' + userId + '.json');
+                const data = await res.json();
+                if (data) {
+                    userData = data;
+                    if (userData.coins === undefined) userData.coins = 1000;
+                    if (userData.c1 === undefined) { userData.c1 = 0; userData.c2 = 0; userData.c3 = 0; userData.c4 = 0; }
+                    if (userData.lastDate !== todayStr) {
+                        userData.c1 = 0; userData.c2 = 0; userData.c3 = 0; userData.c4 = 0;
+                        userData.lastDate = todayStr;
+                        await saveUserData();
+                    }
+                } else {
+                    const validRef = (referrerId && referrerId !== userId) ? referrerId : null;
+                    userData = { name: userFullName, coins: 1000, refers: 0, totalAds: 0, c1: 0, c2: 0, c3: 0, c4: 0, joinedTg: false, joinedYt: false, referredBy: validRef, refBonusPaid: false, lastDate: todayStr };
+                    await saveUserData();
+                }
+                updateUI();
+            } catch (e) { console.error(e); }
+        }
 
-<!-- POPUP 4: LEVEL WIN (3 STARS & YETI) -->
-<div class="overlay" id="win-pop">
-  <div class="candy-card" style="background:linear-gradient(180deg,#90e0ef,#cdb4db);">
-    <div class="candy-card-inner" style="background:transparent;">
-      <div style="background:#fff;border-radius:20px;padding:6px 24px;display:inline-block;font-weight:900;color:#023e8a;font-size:22px;" id="win-title">Level 1</div>
-      <div style="font-size:46px;margin:14px 0;">⭐⭐⭐</div>
-      <div style="font-size:76px;margin:8px 0;">🦍🙌</div>
-      <button class="pink-pill-btn" style="font-size:20px;padding:10px 30px;margin-top:10px;" onclick="winContinue()">Continue</button>
-    </div>
-  </div>
-</div>
-<script>
-let curLvl = 2, gold = 0;
-const ROWS = 8, COLS = 8, TYPES = 6;
-let grid = [], moves = 28, leftCnt = 25, sel = null, busy = false, sx = 0, sy = 0, tCell = null;
-const boardEl = document.getElementById('board');
-const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        async function saveUserData() {
+            await fetch(DB_URL + '/users/' + userId + '.json', { method: 'PUT', body: JSON.stringify(userData) });
+        }
 
-function beep(f = 520) {
-  try {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.frequency.setValueAtTime(f, ctx.currentTime);
-    o.frequency.exponentialRampToValueAtTime(f * 1.5, ctx.currentTime + 0.12);
-    g.gain.setValueAtTime(0.14, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.12);
-    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.12);
-  } catch(e) {}
-}
-function goScreen(id) {
-  beep(600);
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
-function openPop(id) { beep(650); document.getElementById(id).style.display = 'flex'; }
-function closePop(id) { document.getElementById(id).style.display = 'none'; }
-function tog(el) { el.classList.toggle('off'); el.innerText = el.classList.contains('off') ? 'OFF ✕' : 'ON ✓'; }
-function setTab(t) {
-  document.getElementById('t-gen').classList.toggle('active', t === 'gen');
-  document.getElementById('t-acc').classList.toggle('active', t === 'acc');
-  document.getElementById('set-gen').style.display = t === 'gen' ? 'block' : 'none';
-  document.getElementById('set-acc').style.display = t === 'acc' ? 'block' : 'none';
-}
-function buyGold(n) { gold += n; document.querySelectorAll('.g-val').forEach(e => e.innerText = gold); beep(800); }
-function askLevel(l) { curLvl = l; document.getElementById('pop-lvl').innerText = 'Level ' + l; openPop('level-pop'); }
-function startLevel() { closePop('level-pop'); moves = 28; leftCnt = 20 + curLvl * 5; goScreen('game-screen'); initGame(); }
-function winContinue() { closePop('win-pop'); curLvl++; goScreen('map-screen'); }
+        function updateUI() {
+            document.getElementById('userBalance').innerText = userData.coins;
+            document.getElementById('userRefers').innerText = userData.refers;
+            document.getElementById('totalAds').innerText = userData.totalAds;
+            document.getElementById('c1').innerText = userData.c1;
+            document.getElementById('c2').innerText = userData.c2;
+            document.getElementById('c3').innerText = userData.c3;
+            document.getElementById('c4').innerText = userData.c4;
+            if (userData.joinedTg) {
+                const b1 = document.getElementById('joinTgBtn');
+                b1.innerText = "Done ✓";
+                b1.classList.add('done');
+            }
+            if (userData.joinedYt) {
+                const b2 = document.getElementById('joinYtBtn');
+                b2.innerText = "Done ✓";
+                b2.classList.add('done');
+            }
+        }
 
-function initGame() {
-  boardEl.innerHTML = ''; grid = [];
-  for (let r = 0; r < ROWS; r++) {
-    grid[r] = [];
-    for (let c = 0; c < COLS; c++) {
-      let t;
-      do { t = Math.floor(Math.random() * TYPES); }
-      while ((c >= 2 && grid[r][c-1] === t && grid[r][c-2] === t) || (r >= 2 && grid[r-1][c] === t && grid[r-2][c] === t));
-      grid[r][c] = t;
-      const cell = document.createElement('div');
-      cell.className = 'cell'; cell.dataset.r = r; cell.dataset.c = c;
-      const candy = document.createElement('div'); candy.className = 'candy c' + t;
-      cell.appendChild(candy);
-      cell.addEventListener('touchstart', tStart, {passive: false});
-      cell.addEventListener('touchend', tEnd, {passive: false});
-      cell.addEventListener('mousedown', () => tapCell(r, c));
-      boardEl.appendChild(cell);
-    }
-  }
-  updUI();
-}
-function shuffleBoard() {
-  if (busy) return; beep(700);
-  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) grid[r][c] = Math.floor(Math.random() * TYPES);
-  drawBoard();
-}
-function drawBoard() {
-  const cells = boardEl.children;
-  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-    const cell = cells[r * COLS + c];
-    cell.classList.toggle('selected', sel && sel.r === r && sel.c === c);
-    cell.firstChild.className = 'candy c' + grid[r][c];
-  }
-}
-function tStart(e) { e.preventDefault(); if (busy) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; tCell = {r: +this.dataset.r, c: +this.dataset.c}; }
-function tEnd(e) {
-  e.preventDefault(); if (busy || !tCell) return;
-  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-  if (Math.abs(dx) < 15 && Math.abs(dy) < 15) { tapCell(tCell.r, tCell.c); return; }
-  let nr = tCell.r, nc = tCell.c;
-  if (Math.abs(dx) > Math.abs(dy)) nc += dx > 0 ? 1 : -1; else nr += dy > 0 ? 1 : -1;
-  if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS) { sel = null; swapTry(tCell.r, tCell.c, nr, nc); }
-  tCell = null;
-}
-function tapCell(r, c) {
-  if (busy) return;
-  if (!sel) { sel = {r, c}; drawBoard(); return; }
-  if (Math.abs(sel.r - r) + Math.abs(sel.c - c) === 1) { const r1 = sel.r, c1 = sel.c; sel = null; swapTry(r1, c1, r, c); }
-  else { sel = {r, c}; drawBoard(); }
-}
-async function swapTry(r1, c1, r2, c2) {
-  busy = true; [grid[r1][c1], grid[r2][c2]] = [grid[r2][c2], grid[r1][c1]]; drawBoard(); await wait(200);
-  let m = findM();
-  if (!m.length) { [grid[r1][c1], grid[r2][c2]] = [grid[r2][c2], grid[r1][c1]]; drawBoard(); await wait(180); busy = false; return; }
-  moves--; updUI(); await runM(m); checkEnd(); busy = false;
-}
-function findM() {
-  let s = new Set();
-  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS - 2; c++) { let t = grid[r][c]; if (t !== -1 && t === grid[r][c+1] && t === grid[r][c+2]) [0,1,2].forEach(i => s.add(`${r},${c+i}`)); }
-  for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS - 2; r++) { let t = grid[r][c]; if (t !== -1 && t === grid[r+1][c] && t === grid[r+2][c]) [0,1,2].forEach(i => s.add(`${r+i},${c}`)); }
-  return Array.from(s).map(x => { const [r, c] = x.split(',').map(Number); return {r, c}; });
-}
-async function runM(m, cb = 1) {
-  beep(460 + cb * 100); const cells = boardEl.children;
-  m.forEach(({r, c}) => { if (grid[r][c] === 0 && leftCnt > 0) leftCnt--; cells[r * COLS + c].firstChild.classList.add('pop'); grid[r][c] = -1; });
-  updUI(); await wait(220);
-  for (let c = 0; c < COLS; c++) {
-    let emp = 0;
-    for (let r = ROWS - 1; r >= 0; r--) { if (grid[r][c] === -1) emp++; else if (emp > 0) { grid[r + emp][c] = grid[r][c]; grid[r][c] = -1; } }
-    for (let r = 0; r < emp; r++) grid[r][c] = Math.floor(Math.random() * TYPES);
-  }
-  drawBoard(); await wait(220);
-  const nxt = findM(); if (nxt.length) await runM(nxt, cb + 1);
-}
-function updUI() {
-  document.getElementById('moves').innerText = moves;
-  document.getElementById('target').innerText = leftCnt;
-  const tot = 20 + curLvl * 5;
-  document.getElementById('progress').style.width = Math.min(100, ((tot - leftCnt) / tot) * 100) + '%';
-}
-function checkEnd() {
-  if (leftCnt <= 0) { document.getElementById('win-title').innerText = 'Level ' + curLvl; openPop('win-pop'); }
-  else if (moves <= 0) { askLevel(curLvl); }
-}
-function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
-</script>
+        async function addTaskReward(slot) {
+            userData.coins += 50;
+            userData.totalAds += 1;
+            userData[slot] += 1;
+            if (userData.referredBy && !userData.refBonusPaid && userData.totalAds >= 5) {
+                userData.refBonusPaid = true;
+                const refRes = await fetch(DB_URL + '/users/' + userData.referredBy + '.json');
+                const refData = await refRes.json();
+                if (refData) {
+                    refData.refers = (refData.refers || 0) + 1;
+                    refData.coins = (refData.coins || 0) + 500;
+                    await fetch(DB_URL + '/users/' + userData.referredBy + '.json', { method: 'PUT', body: JSON.stringify(refData) });
+                }
+            }
+            await saveUserData();
+            updateUI();
+            alert("🎉 অভিনন্দন! আপনার ব্যালেন্সে ৫০ কয়েন যোগ হয়েছে।");
+        }
+
+        function runAd1() {
+            if (userData.c1 >= 20) return alert("আজকের জন্য Ad Slot 1-এর ২০টি বিজ্ঞাপন শেষ!");
+            if (typeof show_12445654 === 'function') {
+                show_12445654().then(() => addTaskReward('c1')).catch(() => alert("বিজ্ঞাপন লোড হয়নি, আবার চেষ্টা করুন।"));
+            } else {
+                setTimeout(() => addTaskReward('c1'), 3000);
+            }
+        }
+
+        function runVisitWithTimer(url, slotName) {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) tg.openLink(url);
+            else window.open(url, '_blank');
+
+            const endTime = Date.now() + 10000;
+            const timerBox = document.createElement('div');
+            timerBox.style = "position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,0.85);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;";
+            timerBox.innerHTML = `<div style="background:#fff;padding:24px;border-radius:20px;text-align:center;max-width:320px;width:100%;">
+                <h3 style="color:#1e293b;margin-bottom:8px;">⏳ ওয়েবসাইট ভিজিট চলছে</h3>
+                <p style="color:#64748b;font-size:13px;margin-bottom:14px;">পুরস্কার পেতে ওয়েবসাইটে ১০ সেকেন্ড অপেক্ষা করুন</p>
+                <div id="secCount" style="font-size:32px;font-weight:800;color:#4f46e5;">10s</div>
+            </div>`;
+            document.body.appendChild(timerBox);
+
+            const iv = setInterval(() => {
+                const rem = Math.ceil((endTime - Date.now()) / 1000);
+                const el = document.getElementById('secCount');
+                if (el) el.innerText = (rem > 0 ? rem : 0) + "s";
+                if (rem <= 0) {
+                    clearInterval(iv);
+                    timerBox.remove();
+                    addTaskReward(slotName);
+                }
+            }, 300);
+        }
+
+        function runAd2() {
+            if (userData.c2 >= 20) return alert("আজকের জন্য Ad Slot 2-এর ২০টি কাজ শেষ!");
+            runVisitWithTimer(MONETAG_DIRECT, 'c2');
+        }
+
+        function runAd3() {
+            if (userData.c3 >= 20) return alert("আজকের জন্য Ad Slot 3-এর ২০টি কাজ শেষ!");
+            runVisitWithTimer(ADSTERRA_1, 'c3');
+        }
+
+        function runAd4() {
+            if (userData.c4 >= 20) return alert("আজকের জন্য Ad Slot 4-এর ২০টি কাজ শেষ!");
+            runVisitWithTimer(ADSTERRA_2, 'c4');
+        }
+
+        async function joinTelegram() {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) tg.openTelegramLink(TG_LINK);
+            else window.open(TG_LINK, '_blank');
+            if (!userData.joinedTg) {
+                userData.joinedTg = true;
+                userData.coins += 500;
+                await saveUserData();
+                updateUI();
+                alert("🎉 টেলিগ্রাম চ্যানেলে যোগ দেওয়ার জন্য ৫০০ কয়েন বোনাস যোগ হয়েছে!");
+            }
+        }
+
+        async function joinYoutube() {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) tg.openLink(YT_LINK);
+            else window.open(YT_LINK, '_blank');
+            if (!userData.joinedYt) {
+                userData.joinedYt = true;
+                userData.coins += 500;
+                await saveUserData();
+                updateUI();
+                alert("🎉 ইউটিউব চ্যানেল সাবস্ক্রাইব করার জন্য ৫০০ কয়েন বোনাস যোগ হয়েছে!");
+            }
+        }
+
+        async function submitWithdraw() {
+            const method = document.getElementById('payMethod').value;
+            const pkg = document.getElementById('payPackage').value.split('|');
+            const reqCoins = parseInt(pkg[0]);
+            const reqTaka = parseInt(pkg[1]);
+            const number = document.getElementById('payNumber').value.trim();
+
+            if (!number || number.length < 11) return alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন!");
+            if (userData.coins < reqCoins) return alert("এই প্যাকেজটির জন্য আপনার কমপক্ষে " + reqCoins + " কয়েন প্রয়োজন!");
+
+            userData.coins -= reqCoins;
+            await saveUserData();
+            updateUI();
+
+            const reqData = { userId: userId, name: userFullName, method: method, number: number, coins: reqCoins, amount: reqTaka, status: "Pending", date: new Date().toLocaleString() };
+            await fetch(DB_URL + '/withdrawals/' + userId + '.json', { method: 'POST', body: JSON.stringify(reqData) });
+
+            document.getElementById('payNumber').value = "";
+            alert("✅ " + reqTaka + " ৳ উত্তোলনের রিকোয়েস্ট সফলভাবে জমা হয়েছে!");
+        }
+
+        async function loadHistory() {
+            const listDiv = document.getElementById('historyList');
+            listDiv.innerHTML = "<p style='color:#64748b;'>লোড হচ্ছে...</p>";
+            const res = await fetch(DB_URL + '/withdrawals/' + userId + '.json');
+            const data = await res.json();
+            if (!data) {
+                listDiv.innerHTML = "<p style='color:#64748b; font-size:14px;'>এখনো কোনো উত্তোলন করা হয়নি।</p>";
+                return;
+            }
+            let html = "";
+            Object.values(data).reverse().forEach(item => {
+                const stClass = item.status === "Paid" ? "status-paid" : "status-pending";
+                html += `<div class="history-item"><div><strong>${item.method} - ${item.amount} ৳ (${item.coins} কয়েন)</strong><br><small style="color:#64748b;">${item.number} | ${item.date}</small></div><span class="${stClass}">${item.status}</span></div>`;
+            });
+            listDiv.innerHTML = html;
+        }
+
+        function copyRefLink() {
+            const text = document.getElementById('refLinkBox').innerText;
+            navigator.clipboard.writeText(text);
+            alert("✅ রেফারেল লিংক কপি হয়েছে!");
+        }
+
+        function switchTab(tabName, el) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            el.classList.add('active');
+            if (tabName === 'history') loadHistory();
+        }
+    </script>
 </body>
 </html>
-
