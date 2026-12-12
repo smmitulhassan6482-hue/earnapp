@@ -289,25 +289,46 @@
             alert("🎉 অভিনন্দন! ৩টি বিজ্ঞাপন দেখার জন্য আপনার ব্যালেন্সে ৫০ কয়েন যোগ হয়েছে।");
         }
 
-        // পরপর ৩টি পপ-আপ অ্যাড দেখানোর ফাংশন
         let isAdRunning = false;
+        const delay = (ms) => new Promise(res => setTimeout(res, ms));
+
         async function showThreeAds(slotName) {
             if (isAdRunning) return;
             isAdRunning = true;
 
+            const overlay = document.createElement('div');
+            overlay.style = "position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,0.88);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;";
+            overlay.innerHTML = `<div style="background:#fff;padding:24px;border-radius:20px;text-align:center;max-width:320px;width:100%;">
+                <h3 style="color:#1e293b;margin-bottom:8px;">🎬 বিজ্ঞাপন লোড হচ্ছে...</h3>
+                <p id="adStepText" style="color:#4f46e5;font-size:15px;font-weight:700;">বিজ্ঞাপন ১ / ৩ চলছে</p>
+                <p style="color:#64748b;font-size:12px;margin-top:8px;">পুরস্কার পেতে পরপর ৩টি বিজ্ঞাপন সম্পূর্ণ দেখুন</p>
+            </div>`;
+            document.body.appendChild(overlay);
+
             if (typeof show_12445654 === 'function') {
                 try {
-                    await show_12445654(); // ১ম অ্যাড
-                    await show_12445654(); // ২য় অ্যাড
-                    await show_12445654(); // ৩য় অ্যাড
+                    document.getElementById('adStepText').innerText = "বিজ্ঞাপন ১ / ৩ চলছে";
+                    await show_12445654();
+
+                    document.getElementById('adStepText').innerText = "বিজ্ঞাপন ২ / ৩ লোড হচ্ছে...";
+                    await delay(2000);
+                    document.getElementById('adStepText').innerText = "বিজ্ঞাপন ২ / ৩ চলছে";
+                    await show_12445654();
+
+                    document.getElementById('adStepText').innerText = "বিজ্ঞাপন ৩ / ৩ লোড হচ্ছে...";
+                    await delay(2000);
+                    document.getElementById('adStepText').innerText = "বিজ্ঞাপন ৩ / ৩ চলছে";
+                    await show_12445654();
+
+                    overlay.remove();
                     await addTaskReward(slotName);
                 } catch (e) {
-                    alert("সবগুলো বিজ্ঞাপন লোড হয়নি বা বন্ধ করা হয়েছে, আবার চেষ্টা করুন।");
+                    overlay.remove();
+                    alert("⚠️ সবগুলো বিজ্ঞাপন সম্পূর্ণ দেখা হয়নি। কয়েন পেতে ৩টি বিজ্ঞাপনই শেষ করতে হবে।");
                 }
             } else {
-                setTimeout(async () => {
-                    await addTaskReward(slotName);
-                }, 3000);
+                overlay.remove();
+                alert("বিজ্ঞাপন লোড হতে সমস্যা হচ্ছে, পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।");
             }
             isAdRunning = false;
         }
