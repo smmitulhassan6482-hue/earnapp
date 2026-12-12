@@ -107,13 +107,13 @@
                     <div class="slot-icon ic-1">▶</div>
                     <div class="slot-title">Ad Slot 1</div>
                     <div class="slot-reward rw-1">🪙 +50 কয়েন</div>
-                    <div class="slot-count"><span id="c1">0</span>/20 Watched</div>
+                    <div class="slot-count"><span id="c1">0</span>/20 • 3 Ads</div>
                 </div>
                 <div class="slot-card slot-2" onclick="runAd2()">
                     <div class="slot-icon ic-2">🎬</div>
                     <div class="slot-title">Ad Slot 2</div>
                     <div class="slot-reward rw-2">🪙 +50 কয়েন</div>
-                    <div class="slot-count"><span id="c2">0</span>/20 • 10s</div>
+                    <div class="slot-count"><span id="c2">0</span>/20 • 3 Ads</div>
                 </div>
                 <div class="slot-card slot-3" onclick="runAd3()">
                     <div class="slot-icon ic-3">⚡</div>
@@ -198,7 +198,6 @@
         const BOT_APP = 'https://t.' + 'me/MovieHouseStore24_bot/earn';
         const TG_LINK = 'https://t.' + 'me/+b6BEiHbwCwBlOGY1';
         const YT_LINK = 'https://youtube.' + 'com/@techmitul?si=VfzRPbzqLZkt-e16';
-        const MONETAG_DIRECT = 'https://uplcm.' + 'com/4/12451117';
         const ADSTERRA_1 = 'https://asiafilm.' + 'org/4/861bdd6e408f4b32c5e498c8b9de9953';
         const ADSTERRA_2 = 'https://asiafilm.' + 'org/4/d35763cf816fb0cd3c2c128f1c352be1';
 
@@ -287,16 +286,40 @@
             }
             await saveUserData();
             updateUI();
-            alert("🎉 অভিনন্দন! আপনার ব্যালেন্সে ৫০ কয়েন যোগ হয়েছে।");
+            alert("🎉 অভিনন্দন! ৩টি বিজ্ঞাপন দেখার জন্য আপনার ব্যালেন্সে ৫০ কয়েন যোগ হয়েছে।");
+        }
+
+        // পরপর ৩টি পপ-আপ অ্যাড দেখানোর ফাংশন
+        let isAdRunning = false;
+        async function showThreeAds(slotName) {
+            if (isAdRunning) return;
+            isAdRunning = true;
+
+            if (typeof show_12445654 === 'function') {
+                try {
+                    await show_12445654(); // ১ম অ্যাড
+                    await show_12445654(); // ২য় অ্যাড
+                    await show_12445654(); // ৩য় অ্যাড
+                    await addTaskReward(slotName);
+                } catch (e) {
+                    alert("সবগুলো বিজ্ঞাপন লোড হয়নি বা বন্ধ করা হয়েছে, আবার চেষ্টা করুন।");
+                }
+            } else {
+                setTimeout(async () => {
+                    await addTaskReward(slotName);
+                }, 3000);
+            }
+            isAdRunning = false;
         }
 
         function runAd1() {
-            if (userData.c1 >= 20) return alert("আজকের জন্য Ad Slot 1-এর ২০টি বিজ্ঞাপন শেষ!");
-            if (typeof show_12445654 === 'function') {
-                show_12445654().then(() => addTaskReward('c1')).catch(() => alert("বিজ্ঞাপন লোড হয়নি, আবার চেষ্টা করুন।"));
-            } else {
-                setTimeout(() => addTaskReward('c1'), 3000);
-            }
+            if (userData.c1 >= 20) return alert("আজকের জন্য Ad Slot 1-এর ২০টি কাজ শেষ!");
+            showThreeAds('c1');
+        }
+
+        function runAd2() {
+            if (userData.c2 >= 20) return alert("আজকের জন্য Ad Slot 2-এর ২০টি কাজ শেষ!");
+            showThreeAds('c2');
         }
 
         function runVisitWithTimer(url, slotName) {
@@ -324,11 +347,6 @@
                     addTaskReward(slotName);
                 }
             }, 300);
-        }
-
-        function runAd2() {
-            if (userData.c2 >= 20) return alert("আজকের জন্য Ad Slot 2-এর ২০টি কাজ শেষ!");
-            runVisitWithTimer(MONETAG_DIRECT, 'c2');
         }
 
         function runAd3() {
